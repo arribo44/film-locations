@@ -63,13 +63,23 @@ def _random_location():
         return None
 
 
-def page_not_found(request, exception):
+def render_not_found(request, missing=None):
+    """
+    Page 404 du site. `missing` décrit un film, acteur ou lieu demandé par son adresse
+    (/film/Q…/) mais absent de la base : la page le dit et propose Wikidata ou l'import.
+    Rendue directement par les vues concernées, elle s'affiche aussi en mode debug.
+    """
     context = {
         'request_path': request.path,
         'quote': random.choice(QUOTES_404),
         'suggestion': _random_location(),
+        'missing': missing,
     }
     return render(request, '404.html', context, status=404)
+
+
+def page_not_found(request, exception):
+    return render_not_found(request)
 
 
 def permission_denied(request, exception):

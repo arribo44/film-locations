@@ -37,11 +37,12 @@
       </div>
     </div>
 
+    {% if candidates %}{% include "includes/candidates.html" with kind="actor" %}{% endif %}
+
     <!-- Acteurs en base -->
     {% trans "Acteurs en base" as list_title %}{% trans "Filtrer la liste…" as list_placeholder %}
     {% include "includes/db_list.html" with title=list_title placeholder=list_placeholder list_id="db-actors" items=all_actors total=all_actors_total url=all_actors_url active=actor.wikidata_id item_template="includes/list_actors.html" %}
 
-    {% if candidates %}{% include "includes/candidates.html" with kind="actor" %}{% endif %}
 
     {% if error %}
     <div class="callout callout-danger">

@@ -39,11 +39,12 @@
       </div>
     </div>
 
+    {% if candidates %}{% include "includes/candidates.html" with kind="film" %}{% endif %}
+
     <!-- Films en base -->
     {% trans "Films en base" as list_title %}{% trans "Filtrer la liste…" as list_placeholder %}
     {% include "includes/db_list.html" with title=list_title placeholder=list_placeholder list_id="db-films" items=all_films total=all_films_total url=all_films_url active=film.wikidata_id item_template="includes/list_films.html" %}
 
-    {% if candidates %}{% include "includes/candidates.html" with kind="film" %}{% endif %}
 
     {% if error %}
     <div class="callout callout-danger">

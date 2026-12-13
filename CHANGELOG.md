@@ -23,6 +23,7 @@ First published release.
 - Wikidata search by title or name on the import pages.
 - Background import of an actor's whole filmography, with a progress bar and retries when Wikidata limits the request rate.
 - Film-set themed error pages: 403, 404 (Null Island), 429 (login lockout), 500 (burning reel), 503 (countdown, maintenance mode with `DJANGO_MAINTENANCE=1`).
+- Unknown `/film/Q…/`, `/actor/Q…/` and `/location/Q…/` addresses get their own themed 404 (also in debug mode), with a Wikidata link and, for staff, a pre-filled import button.
 - App version at the bottom right of every page, linked to its GitHub release.
 
 ### Security

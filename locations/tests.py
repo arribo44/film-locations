@@ -55,6 +55,29 @@ class ErrorPagesTests(BaseTestCase):
     def test_unknown_film_url_is_404(self):
         self.assertEqual(self.client.get('/film/Q999/').status_code, 404)
 
+    @override_settings(DEBUG=True)
+    def test_unknown_film_shows_themed_page_even_in_debug(self):
+        response = self.client.get('/film/Q186026755/')
+        self.assertEqual(response.status_code, 404)
+        self.assertTemplateUsed(response, '404.html')
+        self.assertContains(response, 'Q186026755', status_code=404)
+        self.assertContains(response, 'https://www.wikidata.org/wiki/Q186026755', status_code=404)
+        # Pas de bouton d'import pour le public
+        self.assertNotContains(response, '/admin-import/?wikidata_id=', status_code=404)
+
+    def test_unknown_actor_and_location_pages(self):
+        for url, kind in (('/actor/Q123/', 'actor'), ('/location/Q456/', 'location')):
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 404)
+            self.assertEqual(response.context['missing']['kind'], kind)
+
+    def test_staff_gets_prefilled_import_link(self):
+        self.login_staff()
+        response = self.client.get('/film/Q186026755/')
+        self.assertContains(response, '/admin-import/?wikidata_id=Q186026755', status_code=404)
+        form_page = self.client.get('/admin-import/?wikidata_id=Q186026755')
+        self.assertContains(form_page, 'value="Q186026755"')
+
     def test_500_renders_without_database_or_context(self):
         response = server_error(RequestFactory().get('/'))
         self.assertEqual(response.status_code, 500)

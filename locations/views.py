@@ -13,6 +13,7 @@ from django.utils.translation import gettext as _, ngettext
 from django.views.decorators.http import require_POST
 
 from . import maps
+from .errors import render_not_found
 from .forms import ActorImportForm, ActorSearchForm, AdminImportForm, FilmSearchForm, LocationSearchForm
 from .importer import import_actor, import_film, link_actor_to_db_films, start_filmography_job
 from .models import Actor, Film, ImportJob, ShootingLocation
@@ -212,8 +213,21 @@ def film_map_view(request):
     return _render_film_map(request, form, error=error, candidates=candidates)
 
 
+def _missing(request, kind, wikidata_id, import_view=None):
+    """404 sur le thème du site pour un film, acteur ou lieu absent de la base."""
+    can_import = import_view and request.user.is_authenticated and request.user.is_staff
+    return render_not_found(request, missing={
+        'kind': kind,
+        'wikidata_id': wikidata_id,
+        'wikidata_url': f'https://www.wikidata.org/wiki/{wikidata_id}',
+        'import_url': f"{reverse(import_view)}?wikidata_id={wikidata_id}" if can_import else None,
+    })
+
+
 def film_detail(request, wikidata_id):
-    film = get_object_or_404(Film, wikidata_id=wikidata_id)
+    film = Film.objects.filter(wikidata_id=wikidata_id).first()
+    if film is None:
+        return _missing(request, 'film', wikidata_id, 'admin_import')
     return _render_film_map(request, FilmSearchForm(), film=film)
 
 
@@ -274,7 +288,9 @@ def actor_map_view(request):
 
 
 def actor_detail(request, wikidata_id):
-    actor = get_object_or_404(Actor, wikidata_id=wikidata_id)
+    actor = Actor.objects.filter(wikidata_id=wikidata_id).first()
+    if actor is None:
+        return _missing(request, 'actor', wikidata_id, 'actor_import')
     return _render_actor_map(request, ActorSearchForm(), actor=actor)
 
 
@@ -328,7 +344,7 @@ def location_films_view(request):
 def location_detail(request, wikidata_id):
     sls = ShootingLocation.objects.filter(wikidata_id=wikidata_id)
     if not sls.exists():
-        raise Http404
+        return _missing(request, 'location', wikidata_id)
     return _render_location_films(request, LocationSearchForm(), sls, cache_key=('id', wikidata_id), location_id=wikidata_id)
 
 
@@ -342,7 +358,7 @@ def _unexpected_error(request, message):
 
 @staff_required
 def admin_import_view(request):
-    form = AdminImportForm(request.POST or None)
+    form = AdminImportForm(request.POST or None, initial={'wikidata_id': request.GET.get('wikidata_id', '')[:20]})
     imported_film = None
     import_stats = {}
 
@@ -392,7 +408,7 @@ def admin_import_view(request):
 
 @staff_required
 def actor_import_view(request):
-    form = ActorImportForm(request.POST or None)
+    form = ActorImportForm(request.POST or None, initial={'wikidata_id': request.GET.get('wikidata_id', '')[:20]})
     imported_actor = None
     import_stats = {}
 

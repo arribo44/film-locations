@@ -50,7 +50,7 @@ The error pages keep the film-set theme, with a quote picked at random each time
 
 | Code | Page |
 |------|------|
-| **404** | *"You are here… and nobody ever shot a film here"*: a lost pin on Null Island (0° N, 0° E), plus a real filming location from the database to go to instead. |
+| **404** | *"You are here… and nobody ever shot a film here"*: a lost pin on Null Island (0° N, 0° E), plus a real filming location from the database to go to instead. For `/film/Q…/`, `/actor/Q…/` or `/location/Q…/` addresses that aren't in the database, the clapperboard shows the requested ID, with a link to Wikidata and, for staff, a pre-filled import button. That version also shows in debug mode. |
 | **403** | A glowing *Now filming / Crew only* sign: the back office is for staff accounts. |
 | **429** | *"Five bad takes"*: shown after 5 wrong passwords, the login is blocked for one hour. |
 | **500** | The reel burns in front of the projector lamp, then the clapperboard shows *Scene 500, take 37*. |
@@ -62,10 +62,20 @@ They use no CDN and no database query (except the location suggested on the 404)
 
 ## 📸 Screenshots
 
+### Home page
+*Key figures, every filming location of the database on a world map (grouped into clusters), the most filmed countries and the latest films added*
+
+![Home page](docs/screenshots/home.png)
+
 ### Filming locations of a film
 *Skyfall: London, Scotland, Istanbul, Shanghai… picked from the list of films in the database*
 
 ![Film map](docs/screenshots/film_map.png)
+
+### Several matches
+*A search that fits several films lists them so you can pick the right one*
+
+![Several matches](docs/screenshots/film_candidates.png)
 
 ### Filming locations of an actor
 *Sean Connery: 10 films, one color per film, with the legend inside the map*
@@ -82,10 +92,23 @@ They use no CDN and no database query (except the location suggested on the 404)
 
 ![Film import](docs/screenshots/film_import.png)
 
+*Searching Wikidata by title: each result shows its description and whether it is already in the database*
+
+![Wikidata search](docs/screenshots/film_search.png)
+
+*Importing a whole filmography in the background: the progress bar follows the import of Mathieu Amalric's 27 films*
+
+![Filmography import](docs/screenshots/actor_import.png)
+
 ### Bilingual interface
 *The same actor map in French, switched with the FR / EN buttons*
 
 ![Actor map in French](docs/screenshots/actor_map_fr.png)
+
+### Error pages
+*404 on Null Island, 404 for a film that isn't in the database yet, 500 after the reel burned, 503 countdown during maintenance*
+
+![Error pages](docs/screenshots/error_pages.png)
 
 ---
 

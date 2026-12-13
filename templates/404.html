@@ -1,6 +1,9 @@
 {% extends "errors/base_error.html" %}
 {% load i18n %}
-{% block title %}{% trans "Lieu introuvable" %}{% endblock %}
+{% block title %}{% if missing.kind == 'film' %}{% trans "Film introuvable" %}{% elif missing.kind == 'actor' %}{% trans "Acteur introuvable" %}{% else %}{% trans "Lieu introuvable" %}{% endif %}{% endblock %}
+{% block code %}{% if missing %}{{ missing.wikidata_id }}{% else %}404{% endif %}{% endblock %}
+{% block take %}?{% endblock %}
+{% block shot %}{% trans "Hors champ" %}{% endblock %}
 
 {% block extra_style %}
 <style>
@@ -13,10 +16,12 @@
   @keyframes shadow { 0%, 100% { transform: scale(1); opacity: .45; } 50% { transform: scale(.7); opacity: .25; } }
   @keyframes wave { to { transform: translateX(-40px); } }
   @media (prefers-reduced-motion: reduce) { .lost-pin, .lost-shadow, .lost-wave { animation: none; } }
+  /* Identifiant Wikidata en numéro de scène : plus long que « 404 » */
+  {% if missing %}.slate .code { font-size: clamp(16px, 4.6vw, 22px); line-height: 1.3; white-space: nowrap; letter-spacing: 0; }{% endif %}
 </style>
 {% endblock %}
 
-{% block visual %}
+{% block visual %}{% if missing %}{{ block.super }}{% else %}
 <div class="lost-map" aria-hidden="true">
   <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -59,13 +64,22 @@
     </g>
   </svg>
 </div>
-{% endblock %}
+{% endif %}{% endblock %}
 
-{% block heading %}{% trans "Vous êtes ici… et personne n'y a jamais tourné" %}{% endblock %}
-{% block message %}{% blocktrans trimmed %}
+{% block heading %}{% if missing.kind == 'film' %}{% trans "Ce film n'est pas (encore) à l'affiche" %}{% elif missing.kind == 'actor' %}{% trans "Personne de ce nom au générique" %}{% elif missing.kind == 'location' %}{% trans "Ce décor n'a encore servi à aucun tournage" %}{% else %}{% trans "Vous êtes ici… et personne n'y a jamais tourné" %}{% endif %}{% endblock %}
+{% block message %}{% with qid=missing.wikidata_id %}{% if missing.kind == 'film' %}{% blocktrans trimmed %}
+  Aucun film {{ qid }} dans la base : il n'a pas encore été importé depuis Wikidata,
+  ou cet identifiant ne désigne pas un film. Sans film, pas de lieux de tournage à montrer.
+{% endblocktrans %}{% elif missing.kind == 'actor' %}{% blocktrans trimmed %}
+  Aucun acteur ni actrice {{ qid }} dans la base : son casting n'a pas encore été importé
+  depuis Wikidata. La carte de ses tournages attendra la prochaine prise.
+{% endblocktrans %}{% elif missing.kind == 'location' %}{% blocktrans trimmed %}
+  Aucun film de la base n'a été tourné au lieu {{ qid }}. Le repérage est fait,
+  il ne manque plus qu'une équipe de tournage.
+{% endblocktrans %}{% else %}{% blocktrans trimmed %}
   Cette adresse mène tout droit à l'« île Nulle » (0° N, 0° E), l'îlot imaginaire du golfe de Guinée
   où échouent les coordonnées perdues. Pas un seul film n'y a été tourné.
-{% endblocktrans %}{% endblock %}
+{% endblocktrans %}{% endif %}{% endwith %}{% endblock %}
 
 {% block suggestion %}{% if suggestion %}{% with loc=suggestion.location %}
 <p class="suggestion">
@@ -80,7 +94,19 @@
 {% endwith %}{% endif %}{% endblock %}
 
 {% block actions %}
-  <a class="btn" href="{% url 'home' %}">
+  {% if missing.import_url %}
+  <a class="btn" href="{{ missing.import_url }}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zm14-9h-4V3H9v8H5l7 7 7-7z"/></svg>
+    {% if missing.kind == 'film' %}{% trans "Importer ce film" %}{% else %}{% trans "Importer cet acteur" %}{% endif %}
+  </a>
+  {% endif %}
+  {% if missing %}
+  <a class="btn{% if missing.import_url %} ghost{% endif %}" href="{{ missing.wikidata_url }}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm5 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
+    {% blocktrans with qid=missing.wikidata_id %}{{ qid }} sur Wikidata{% endblocktrans %}
+  </a>
+  {% endif %}
+  <a class="btn{% if missing %} ghost{% endif %}" href="{% url 'home' %}">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zM8.02 8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8zM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg>
     {% trans "Carte du monde" %}
   </a>
