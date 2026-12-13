@@ -148,9 +148,13 @@
         fetch(acUrl + '?q=' + encodeURIComponent(q))
           .then(r => r.json())
           .then(function (locs) {
-            locList.innerHTML = locs
-              .map(l => `<option value="${l.value}">${l.label}</option>`)
-              .join('');
+            locList.replaceChildren(...locs.map(function (item) {
+              // textContent / propriétés : jamais de HTML construit à partir des données
+              const option = document.createElement('option');
+              option.value = item.value;
+              option.textContent = item.label;
+              return option;
+            }));
           });
       }, 250);
     });

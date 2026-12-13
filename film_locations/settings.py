@@ -20,6 +20,9 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
+# Mode maintenance : DJANGO_MAINTENANCE=1 affiche la page 503 au public (le personnel connecté passe)
+MAINTENANCE_MODE = os.environ.get('DJANGO_MAINTENANCE', '0') == '1'
+
 
 INSTALLED_APPS = [
     'adminlte3',
@@ -43,6 +46,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'locations.middleware.MaintenanceModeMiddleware',
 ]
 
 ROOT_URLCONF = 'film_locations.urls'

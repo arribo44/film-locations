@@ -1,0 +1,21 @@
+{% extends "errors/base_error.html" %}
+{% load i18n %}
+{% block title %}{% trans "Incident sur le plateau" %}{% endblock %}
+{% block code %}500{% endblock %}
+{% block take %}2{% endblock %}
+{% block shot %}{% trans "Coupez !" %}{% endblock %}
+{% block heading %}{% trans "Coupez ! Incident sur le plateau" %}{% endblock %}
+{% block message %}{% blocktrans trimmed %}
+  Un projecteur a sauté pendant la prise. L'équipe technique a été prévenue
+  et remet le décor en place : réessayez dans un instant.
+{% endblocktrans %}{% endblock %}
+{% block actions %}
+  <a class="btn" href="">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+    {% trans "Nouvelle prise" %}
+  </a>
+  <a class="btn ghost" href="{% url 'film_map' %}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    {% trans "Retour au site" %}
+  </a>
+{% endblock %}

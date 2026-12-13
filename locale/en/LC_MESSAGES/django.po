@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 19:23+0100\n"
+"POT-Creation-Date: 2026-12-13 15:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -294,56 +294,149 @@ msgstr "No title found for %(id)s. This ID may not be a film."
 msgid "Acteur non trouvé pour %(id)s."
 msgstr "No actor found for %(id)s."
 
-#: templates/base.html:83 templates/base.html:209
-msgid "Accueil"
-msgstr "Home"
+#: templates/404.html:3
+msgid "Lieu introuvable"
+msgstr "Location not found"
 
-#: templates/base.html:133
-msgid "Import film"
-msgstr "Import film"
+#: templates/404.html:5
+msgid "Hors champ"
+msgstr "Off screen"
 
-#: templates/base.html:140 templates/locations/actor_import.html:4
-msgid "Import acteur"
-msgstr "Import actor"
+#: templates/404.html:6
+msgid "Ce décor n'existe pas"
+msgstr "This set doesn't exist"
 
-#: templates/base.html:147
-msgid "Admin Django"
-msgstr "Django admin"
+#: templates/404.html:7
+msgid ""
+"Aucun tournage n'a eu lieu à cette adresse : la scène a peut-être été coupée "
+"au montage, ou l'équipe a déménagé le plateau. Reprenez le repérage depuis "
+"l'une des cartes."
+msgstr "Nothing was ever shot at this address: the scene may have been cut in the edit, or the crew moved the set. Start your location scouting again from one of the maps."
 
-#: templates/base.html:156
-msgid "Déconnexion"
-msgstr "Log out"
-
-#: templates/base.html:166 templates/locations/film_map.html:4
-#: templates/locations/film_map.html:5
+#: templates/404.html:14 templates/base.html:153
+#: templates/locations/film_map.html:4 templates/locations/film_map.html:5
 msgid "Carte d'un film"
 msgstr "Film map"
 
-#: templates/base.html:173 templates/locations/actor_map.html:4
-#: templates/locations/actor_map.html:5
+#: templates/404.html:18 templates/base.html:160
+#: templates/locations/actor_map.html:4 templates/locations/actor_map.html:5
 msgid "Carte d'un acteur"
 msgstr "Actor map"
 
-#: templates/base.html:180 templates/locations/location_films.html:4
+#: templates/404.html:22 templates/base.html:167
+#: templates/locations/location_films.html:4
 #: templates/locations/location_films.html:5
 msgid "Films par lieu"
 msgstr "Films by location"
 
-#: templates/base.html:187
+#: templates/404.html:25
+#, python-format
+msgid "Adresse demandée : <code>%(request_path)s</code>"
+msgstr "Requested address: <code>%(request_path)s</code>"
+
+#: templates/500.html:3
+msgid "Incident sur le plateau"
+msgstr "Trouble on set"
+
+#: templates/500.html:6
+msgid "Coupez !"
+msgstr "Cut!"
+
+#: templates/500.html:7
+msgid "Coupez ! Incident sur le plateau"
+msgstr "Cut! Trouble on set"
+
+#: templates/500.html:8
+msgid ""
+"Un projecteur a sauté pendant la prise. L'équipe technique a été prévenue et "
+"remet le décor en place : réessayez dans un instant."
+msgstr "A spotlight blew during the take. The crew has been told and is putting the set back together: try again in a moment."
+
+#: templates/500.html:15
+msgid "Nouvelle prise"
+msgstr "Another take"
+
+#: templates/500.html:19 templates/locations/login.html:88
+msgid "Retour au site"
+msgstr "Back to the site"
+
+#: templates/503.html:4
+msgid "Tournage en pause"
+msgstr "Shooting on hold"
+
+#: templates/503.html:7
+msgid "Entracte"
+msgstr "Intermission"
+
+#: templates/503.html:8
+msgid "Tournage en pause, on installe le décor"
+msgstr "Shooting on hold while we build the set"
+
+#: templates/503.html:9
+msgid ""
+"Le site est en maintenance : l'équipe repeint les décors et recharge les "
+"bobines. Le tournage reprend très vite."
+msgstr "The site is under maintenance: the crew is repainting the sets and loading new reels. Shooting resumes very soon."
+
+#: templates/503.html:16
+msgid "Moteur… action !"
+msgstr "Roll camera… action!"
+
+#: templates/503.html:19
+msgid "Cette page se recharge automatiquement toutes les deux minutes."
+msgstr "This page reloads automatically every two minutes."
+
+#: templates/base.html:83 templates/base.html:196
+msgid "Accueil"
+msgstr "Home"
+
+#: templates/base.html:120
+msgid "Import film"
+msgstr "Import film"
+
+#: templates/base.html:127 templates/locations/actor_import.html:4
+msgid "Import acteur"
+msgstr "Import actor"
+
+#: templates/base.html:134
+msgid "Admin Django"
+msgstr "Django admin"
+
+#: templates/base.html:143
+msgid "Déconnexion"
+msgstr "Log out"
+
+#: templates/base.html:174
 msgid "Administration"
 msgstr "Administration"
 
-#: templates/base.html:227
+#: templates/base.html:214
 msgid "Fermer"
 msgstr "Close"
 
-#: templates/base.html:243
+#: templates/base.html:230 templates/errors/base_error.html:176
 msgid "Données issues de"
 msgstr "Data from"
 
-#: templates/base.html:245
+#: templates/base.html:232
 msgid "Cartes"
 msgstr "Maps"
+
+#: templates/errors/base_error.html:160
+msgid "Production"
+msgstr "Production"
+
+#: templates/errors/base_error.html:161
+msgid "Scène"
+msgstr "Scene"
+
+#: templates/errors/base_error.html:162
+msgid "Prise"
+msgstr "Take"
+
+#: templates/errors/base_error.html:163
+msgid "Plan"
+msgstr "Shot"
 
 #: templates/includes/language_switch.html:7
 msgid "Langue"
@@ -860,7 +953,3 @@ msgstr "Password"
 #: templates/locations/login.html:81
 msgid "Se connecter"
 msgstr "Log in"
-
-#: templates/locations/login.html:88
-msgid "Retour au site"
-msgstr "Back to the site"

@@ -89,6 +89,15 @@ MARKER_CSS_COLORS = {
 }
 
 
+def _safe(value):
+    """
+    Texte venu de Wikidata, prêt pour le HTML des cartes Folium.
+    Folium insère bulles et infobulles telles quelles, l'infobulle dans un gabarit JS
+    entre accents graves : on neutralise donc aussi ` et $ (sinon `${...}` s'exécute).
+    """
+    return escape('' if value is None else value).replace('`', '&#96;').replace('$', '&#36;')
+
+
 def _non_empty(values):
     """Retire les valeurs vides : un ré-import n'efface jamais une donnée déjà en base."""
     return {k: v for k, v in values.items() if v is not None and v != ''}
@@ -120,15 +129,15 @@ def _build_map(locations_qs, center=None, zoom=4):
         valid_lons.append(loc.longitude)
         popup_html = (
             f'<div style="min-width:150px">'
-            f'<strong>{loc.name}</strong><br>'
-            f'<em>{loc.film.title}</em><br>'
-            f'{loc.country or ""}'
+            f'<strong>{_safe(loc.name)}</strong><br>'
+            f'<em>{_safe(loc.film.title)}</em><br>'
+            f'{_safe(loc.country)}'
             f'</div>'
         )
         folium.Marker(
             location=[loc.latitude, loc.longitude],
             popup=folium.Popup(popup_html, max_width=250),
-            tooltip=f"{loc.name} — {loc.film.title}",
+            tooltip=f"{_safe(loc.name)} — {_safe(loc.film.title)}",
             icon=folium.Icon(color='red', icon='film', prefix='fa'),
         ).add_to(fmap)
 
@@ -143,7 +152,7 @@ def _film_colors(films):
 
 def _film_label(film):
     year = f" ({film.release_date.year})" if film.release_date else ""
-    return f"{escape(film.title)}{year}"
+    return f"{_safe(film.title)}{year}"
 
 
 def _add_film_legend(fmap, films, film_colors):
@@ -163,7 +172,7 @@ def _add_film_legend(fmap, films, film_colors):
         'background:white;padding:12px 16px;border-radius:8px;'
         'box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:280px;'
         'max-height:320px;overflow-y:auto;font-size:13px;">'
-        f'<strong style="display:block;margin-bottom:6px">{escape(_("Films"))}</strong>'
+        f'<strong style="display:block;margin-bottom:6px">{_safe(_("Films"))}</strong>'
         + items +
         '</div>'
     )
@@ -189,15 +198,15 @@ def _build_actor_map(films_qs, center=None, zoom=3):
             valid_lons.append(loc.longitude)
             popup_html = (
                 f'<div style="min-width:160px">'
-                f'<strong>{loc.name}</strong><br>'
-                f'<span style="color:#555"><em>{film.title}</em></span><br>'
-                f'{loc.country or ""}'
+                f'<strong>{_safe(loc.name)}</strong><br>'
+                f'<span style="color:#555"><em>{_safe(film.title)}</em></span><br>'
+                f'{_safe(loc.country)}'
                 f'</div>'
             )
             folium.Marker(
                 location=[loc.latitude, loc.longitude],
                 popup=folium.Popup(popup_html, max_width=260),
-                tooltip=f"{loc.name} — {film.title}",
+                tooltip=f"{_safe(loc.name)} — {_safe(film.title)}",
                 icon=folium.Icon(color=color, icon='film', prefix='fa'),
             ).add_to(fmap)
 
@@ -360,8 +369,8 @@ def location_films_view(request):
                         shared = len(loc_films) > 1
                         popup_html = (
                             f'<div style="min-width:160px">'
-                            f'<strong>{escape(loc.name)}</strong><br>'
-                            f'{escape(loc.country or "")}'
+                            f'<strong>{_safe(loc.name)}</strong><br>'
+                            f'{_safe(loc.country)}'
                             + ''.join(f'<br><em>{_film_label(f)}</em>' for f in loc_films) +
                             f'</div>'
                         )
@@ -372,7 +381,7 @@ def location_films_view(request):
                         folium.Marker(
                             location=[loc.latitude, loc.longitude],
                             popup=folium.Popup(popup_html, max_width=260),
-                            tooltip=f"{loc.name} — {tooltip}",
+                            tooltip=f"{_safe(loc.name)} — {_safe(tooltip)}",
                             icon=folium.Icon(
                                 color=SHARED_MARKER_COLOR if shared else film_colors[loc_films[0].id],
                                 icon='film', prefix='fa',

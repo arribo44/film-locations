@@ -1,0 +1,25 @@
+{% extends "errors/base_error.html" %}
+{% load i18n %}
+{% block title %}{% trans "Lieu introuvable" %}{% endblock %}
+{% block code %}404{% endblock %}
+{% block shot %}{% trans "Hors champ" %}{% endblock %}
+{% block heading %}{% trans "Ce décor n'existe pas" %}{% endblock %}
+{% block message %}{% blocktrans trimmed %}
+  Aucun tournage n'a eu lieu à cette adresse : la scène a peut-être été coupée au montage,
+  ou l'équipe a déménagé le plateau. Reprenez le repérage depuis l'une des cartes.
+{% endblocktrans %}{% endblock %}
+{% block actions %}
+  <a class="btn" href="{% url 'film_map' %}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    {% trans "Carte d'un film" %}
+  </a>
+  <a class="btn ghost" href="{% url 'actor_map' %}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>
+    {% trans "Carte d'un acteur" %}
+  </a>
+  <a class="btn ghost" href="{% url 'location_films' %}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.32l5.39 5.39 1.41-1.41-5.39-5.39A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+    {% trans "Films par lieu" %}
+  </a>
+{% endblock %}
+{% block hint %}{% if request_path %}<p class="hint">{% blocktrans trimmed %}Adresse demandée : <code>{{ request_path }}</code>{% endblocktrans %}</p>{% endif %}{% endblock %}

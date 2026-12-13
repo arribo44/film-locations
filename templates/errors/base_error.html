@@ -1,0 +1,179 @@
+{% load i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  {% block meta %}{% endblock %}
+  <title>{% block title %}{% endblock %} | Film Shooting Locations</title>
+  {# Page autonome : aucun CDN, aucune requête en base, pour s'afficher même quand le reste est en panne. #}
+  <style>
+    :root {
+      --night: #1a1a2e;
+      --night-2: #16213e;
+      --red: #e74c3c;
+      --paper: #f4f1ea;
+      --muted: #a9b0c3;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "Source Sans Pro", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(231, 76, 60, .18), transparent 60%),
+        radial-gradient(ellipse at center, var(--night-2) 0%, var(--night) 70%, #0d0d19 100%);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    /* Bandes de pellicule en haut et en bas */
+    .film-strip {
+      height: 34px;
+      flex: none;
+      background-color: #0b0b14;
+      background-image: repeating-linear-gradient(90deg,
+        transparent 0 14px, rgba(244, 241, 234, .85) 14px 30px, transparent 30px 44px);
+      background-size: 44px 14px;
+      background-repeat: repeat-x;
+      background-position: 0 center;
+      animation: reel 3s linear infinite;
+    }
+    @keyframes reel { to { background-position: 44px center; } }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .scene {
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+    }
+    /* Clap de tournage */
+    .clap {
+      width: min(360px, 90%);
+      margin: 0 auto 28px;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45));
+    }
+    .clap-top {
+      transform-origin: 6px 100%;
+      animation: clap 2.6s ease-in-out infinite;
+    }
+    @keyframes clap {
+      0%, 55%, 100% { transform: rotate(-14deg); }
+      65% { transform: rotate(0deg); }
+      72% { transform: rotate(-4deg); }
+      80% { transform: rotate(0deg); }
+    }
+    .slate {
+      background: #222;
+      border-radius: 0 0 10px 10px;
+      padding: 14px 18px 16px;
+      font-family: "Courier New", Courier, monospace;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--paper);
+      text-align: left;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 12px;
+      border-top: 2px solid #111;
+    }
+    .slate .full { grid-column: 1 / -1; }
+    .slate span { display: block; color: var(--muted); font-size: 10px; }
+    .slate strong { font-size: 15px; }
+    .slate .code { font-size: 44px; line-height: 1; color: var(--red); font-weight: 700; }
+    h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+    .lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 auto 28px;
+      max-width: 520px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--red);
+      color: #fff;
+      background: var(--red);
+      transition: transform .15s, background .15s;
+    }
+    .btn:hover, .btn:focus-visible { transform: translateY(-2px); background: #c0392b; border-color: #c0392b; }
+    .btn.ghost { background: transparent; color: var(--paper); border-color: rgba(244, 241, 234, .35); }
+    .btn.ghost:hover, .btn.ghost:focus-visible { background: rgba(244, 241, 234, .08); border-color: var(--paper); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .hint { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 10px 0 14px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .film-strip, .clap-top { animation: none; }
+      .clap-top { transform: rotate(-14deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="film-strip" aria-hidden="true"></div>
+
+  <main>
+    <div class="scene">
+      <div class="clap" aria-hidden="true">
+        <svg viewBox="0 0 360 70" width="100%" style="display:block;overflow:visible">
+          <defs>
+            <pattern id="stripes" width="48" height="34" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+              <rect width="24" height="34" fill="#f4f1ea"/>
+              <rect x="24" width="24" height="34" fill="#111"/>
+            </pattern>
+          </defs>
+          <g class="clap-top">
+            <rect x="0" y="0" width="360" height="34" rx="4" fill="url(#stripes)" stroke="#111" stroke-width="2"/>
+          </g>
+          <rect x="0" y="36" width="360" height="34" fill="url(#stripes)" stroke="#111" stroke-width="2"/>
+          <circle cx="8" cy="36" r="5" fill="#888" stroke="#111" stroke-width="2"/>
+        </svg>
+        <div class="slate">
+          <div class="full"><span>{% trans "Production" %}</span><strong>Film Locations</strong></div>
+          <div><span>{% trans "Scène" %}</span><div class="code">{% block code %}{% endblock %}</div></div>
+          <div><span>{% trans "Prise" %}</span><strong>{% block take %}1{% endblock %}</strong>
+               <span style="margin-top:8px">{% trans "Plan" %}</span><strong>{% block shot %}{% endblock %}</strong></div>
+        </div>
+      </div>
+
+      <h1>{% block heading %}{% endblock %}</h1>
+      <p class="lead">{% block message %}{% endblock %}</p>
+
+      <div class="actions">{% block actions %}{% endblock %}</div>
+
+      {% block hint %}{% endblock %}
+    </div>
+  </main>
+
+  <footer>{% trans "Données issues de" %} Wikidata &middot; Film Shooting Locations</footer>
+  <div class="film-strip" aria-hidden="true"></div>
+</body>
+</html>

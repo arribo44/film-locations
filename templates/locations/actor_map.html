@@ -201,9 +201,12 @@
       fetch(url + '?q=' + encodeURIComponent(q))
         .then(r => r.json())
         .then(function (actors) {
-          datalist.innerHTML = actors
-            .map(a => `<option value="${a.name}">`)
-            .join('');
+          datalist.replaceChildren(...actors.map(function (item) {
+            // textContent / propriétés : jamais de HTML construit à partir des données
+            const option = document.createElement('option');
+            option.value = item.name;
+            return option;
+          }));
         });
     }, 250);
   });

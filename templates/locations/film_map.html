@@ -201,9 +201,13 @@
       fetch(url + '?q=' + encodeURIComponent(q))
         .then(r => r.json())
         .then(function (films) {
-          datalist.innerHTML = films
-            .map(f => `<option value="${f.title}" data-id="${f.wikidata_id}">`)
-            .join('');
+          datalist.replaceChildren(...films.map(function (item) {
+            // textContent / propriétés : jamais de HTML construit à partir des données
+            const option = document.createElement('option');
+            option.value = item.title;
+            option.dataset.id = item.wikidata_id;
+            return option;
+          }));
         });
     }, 250);
   });
