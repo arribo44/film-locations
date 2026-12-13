@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Accueil" %}{% endblock %}
+{% block breadcrumb %}{% trans "Carte du monde" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .small-box .icon > i { font-size: 64px; top: 16px; }
+  .poster-thumb { width: 42px; height: 60px; object-fit: cover; border-radius: 4px; background: #e9ecef; }
+  .poster-thumb.empty { display: inline-flex; align-items: center; justify-content: center; color: #adb5bd; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-3 col-6">
+    <a href="{% url 'film_map' %}" class="small-box bg-danger d-block">
+      <div class="inner"><h3>{{ stats.films }}</h3><p>{% blocktrans count counter=stats.films %}film{% plural %}films{% endblocktrans %}</p></div>
+      <div class="icon"><i class="fas fa-film"></i></div>
+    </a>
+  </div>
+  <div class="col-lg-3 col-6">
+    <a href="{% url 'actor_map' %}" class="small-box bg-warning d-block">
+      <div class="inner"><h3>{{ stats.actors }}</h3><p>{% blocktrans count counter=stats.actors %}acteur ou actrice{% plural %}acteurs et actrices{% endblocktrans %}</p></div>
+      <div class="icon"><i class="fas fa-user-circle"></i></div>
+    </a>
+  </div>
+  <div class="col-lg-3 col-6">
+    <a href="{% url 'location_films' %}" class="small-box bg-success d-block">
+      <div class="inner"><h3>{{ stats.locations }}</h3><p>{% blocktrans count counter=stats.locations %}lieu de tournage{% plural %}lieux de tournage{% endblocktrans %}</p></div>
+      <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+    </a>
+  </div>
+  <div class="col-lg-3 col-6">
+    <div class="small-box bg-info">
+      <div class="inner"><h3>{{ stats.countries }}</h3><p>{% blocktrans count counter=stats.countries %}pays{% plural %}pays{% endblocktrans %}</p></div>
+      <div class="icon"><i class="fas fa-globe-europe"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fas fa-globe-americas mr-2"></i>{% trans "Tous les tournages de la base" %}</h3>
+      </div>
+      <div class="card-body p-0">
+        {% if map_html %}
+          <div class="map-container">{{ map_html|safe }}</div>
+        {% else %}
+          <div class="d-flex align-items-center justify-content-center" style="min-height:500px; background:#f4f6f9;">
+            <div class="text-center text-muted">
+              <i class="fas fa-globe-americas fa-5x mb-3" style="color:#dee2e6;"></i>
+              <h4>{% trans "La carte est encore vide" %}</h4>
+              <p>{% trans "Importez un premier film pour voir apparaître ses lieux de tournage." %}</p>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    {% if top_countries %}
+    <div class="card card-info card-outline">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fas fa-trophy mr-2"></i>{% trans "Pays les plus filmés" %}</h3>
+      </div>
+      <div class="list-group list-group-flush">
+        {% for c in top_countries %}
+        <a href="{% url 'location_films' %}?location_name={{ c.country|urlencode }}" class="list-group-item list-group-item-action py-2">
+          <span class="badge badge-pill badge-info float-right mt-1">{{ c.n_films }}</span>
+          {{ c.country }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if recent_films %}
+    <div class="card card-danger card-outline">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fas fa-clock mr-2"></i>{% trans "Derniers films ajoutés" %}</h3>
+      </div>
+      <div class="list-group list-group-flush">
+        {% for f in recent_films %}
+        <a href="{% url 'film_detail' f.wikidata_id %}" class="list-group-item list-group-item-action py-2 d-flex align-items-center">
+          {% if f.poster_url %}
+            <img src="{{ f.poster_url }}?width=120" alt="" class="poster-thumb mr-3" loading="lazy">
+          {% else %}
+            <span class="poster-thumb empty mr-3"><i class="fas fa-film"></i></span>
+          {% endif %}
+          <span class="flex-grow-1">
+            <strong>{{ f.title }}</strong>{% if f.release_date %} <small class="text-muted">({{ f.release_date.year }})</small>{% endif %}<br>
+            <small class="text-muted">{% blocktrans count counter=f.n_locations %}{{ counter }} lieu de tournage{% plural %}{{ counter }} lieux de tournage{% endblocktrans %}</small>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

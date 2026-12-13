@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
   <meta name="robots" content="noindex">
   {% block meta %}{% endblock %}
   <title>{% block title %}{% endblock %} | Film Shooting Locations</title>
@@ -125,6 +126,25 @@
     .btn.ghost:hover, .btn.ghost:focus-visible { background: rgba(244, 241, 234, .08); border-color: var(--paper); }
     .btn svg { width: 18px; height: 18px; flex: none; }
     .hint { margin-top: 26px; font-size: 14px; color: var(--muted); }
+    .hint a { color: var(--paper); }
+    .quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #ffd8a8;
+      margin: -14px auto 22px;
+      max-width: 520px;
+    }
+    .suggestion {
+      margin: 0 auto 26px;
+      max-width: 520px;
+      padding: 14px 18px;
+      border: 1px dashed rgba(244, 241, 234, .3);
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .suggestion a { color: #fff; font-weight: 700; }
     footer {
       text-align: center;
       font-size: 13px;
@@ -136,12 +156,15 @@
       .clap-top { transform: rotate(-14deg); }
     }
   </style>
+  {% block extra_style %}{% endblock %}
 </head>
 <body>
+  {% block overlay %}{% endblock %}
   <div class="film-strip" aria-hidden="true"></div>
 
   <main>
     <div class="scene">
+      {% block visual %}
       <div class="clap" aria-hidden="true">
         <svg viewBox="0 0 360 70" width="100%" style="display:block;overflow:visible">
           <defs>
@@ -163,9 +186,12 @@
                <span style="margin-top:8px">{% trans "Plan" %}</span><strong>{% block shot %}{% endblock %}</strong></div>
         </div>
       </div>
+      {% endblock %}
 
       <h1>{% block heading %}{% endblock %}</h1>
       <p class="lead">{% block message %}{% endblock %}</p>
+      {% if quote %}<p class="quote">{% blocktrans %}« {{ quote }} »{% endblocktrans %}</p>{% endif %}
+      {% block suggestion %}{% endblock %}
 
       <div class="actions">{% block actions %}{% endblock %}</div>
 

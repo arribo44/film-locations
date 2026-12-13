@@ -36,28 +36,8 @@
     </div>
 
     <!-- Lieux en base -->
-    <div class="card card-secondary card-outline">
-      <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-database mr-2"></i>{% trans "Lieux en base" %}</h3>
-        <div class="card-tools"><span class="badge badge-secondary">{{ all_locations|length }}</span></div>
-      </div>
-      <div class="card-body p-2">
-        <input type="search" class="form-control form-control-sm" data-filter-list="db-locations"
-               placeholder="{% trans 'Filtrer par lieu ou pays…' %}" aria-label="{% trans 'Filtrer par lieu ou pays…' %}">
-      </div>
-      <div class="list-group list-group-flush db-list" id="db-locations">
-        {% for loc in all_locations %}
-        <a href="{% url 'location_films' %}?location_id={{ loc.wikidata_id }}&amp;location_name={{ loc.name|urlencode }}"
-           class="list-group-item list-group-item-action py-2{% if location_id == loc.wikidata_id %} active{% endif %}">
-          <span class="badge badge-pill {% if location_id == loc.wikidata_id %}badge-light{% else %}badge-success{% endif %} float-right mt-1"
-                title="{% blocktrans count counter=loc.n_films %}{{ counter }} film tourné ici{% plural %}{{ counter }} films tournés ici{% endblocktrans %}">{{ loc.n_films }}</span>
-          {{ loc.name }}{% if loc.country and loc.country != loc.name %} <small class="db-list-meta">{{ loc.country }}</small>{% endif %}
-        </a>
-        {% empty %}
-        <div class="list-group-item text-muted">{% trans "Aucun lieu en base." %}</div>
-        {% endfor %}
-      </div>
-    </div>
+    {% trans "Lieux en base" as list_title %}{% trans "Filtrer par lieu ou pays…" as list_placeholder %}
+    {% include "includes/db_list.html" with title=list_title placeholder=list_placeholder list_id="db-locations" items=all_locations total=all_locations_total url=all_locations_url active=location_id item_template="includes/list_locations.html" %}
 
     {% if error %}
     <div class="callout callout-warning">
@@ -81,6 +61,13 @@
             <span class="badge badge-info">{{ films|length }}</span>
           </li>
         </ul>
+      </div>
+      <div class="list-group list-group-flush">
+        {% for f in films %}
+        <a href="{% url 'film_detail' f.wikidata_id %}" class="list-group-item list-group-item-action py-2">
+          <i class="fas fa-film mr-2 text-info"></i>{{ f.title }}{% if f.release_date %} <small class="text-muted">({{ f.release_date.year }})</small>{% endif %}
+        </a>
+        {% endfor %}
       </div>
     </div>
     {% endif %}

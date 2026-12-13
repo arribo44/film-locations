@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 15:19+0100\n"
+"POT-Creation-Date: 2026-12-13 16:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,74 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: locations/errors.py:20
+msgid "Le repéreur s'est encore trompé de continent."
+msgstr "The location scout got the continent wrong again."
+
+#: locations/errors.py:21
+msgid "Ce décor a été démonté hier soir."
+msgstr "This set was taken down last night."
+
+#: locations/errors.py:22
+msgid "Scène coupée au montage final."
+msgstr "Scene cut in the final edit."
+
+#: locations/errors.py:23
+msgid "Le GPS de l'équipe indiquait « tout droit » depuis trois jours."
+msgstr "The crew's GPS has been saying “straight ahead” for three days."
+
+#: locations/errors.py:24
+msgid "Le producteur a refusé le budget pour ce lieu."
+msgstr "The producer turned down the budget for this location."
+
+#: locations/errors.py:25
+msgid "L'assistant a rangé la page du scénario dans le mauvais carton."
+msgstr "The assistant filed this page of the script in the wrong box."
+
+#: locations/errors.py:29
+msgid "Prise 37… l'acteur a encore oublié son texte."
+msgstr "Take 37… the actor forgot his lines again."
+
+#: locations/errors.py:30
+msgid "Le perchman est entré dans le champ. Encore."
+msgstr "The boom operator walked into the shot. Again."
+
+#: locations/errors.py:31
+msgid "Fou rire général sur le plateau : on la refait."
+msgstr "The whole set burst out laughing: let's go again."
+
+#: locations/errors.py:32
+msgid "Le chien devait s'asseoir. Il est parti avec le clap."
+msgstr "The dog was supposed to sit. It ran off with the clapperboard."
+
+#: locations/errors.py:33
+msgid "Quelqu'un a branché la machine à café sur le groupe électrogène."
+msgstr "Someone plugged the coffee machine into the generator."
+
+#: locations/errors.py:37
+msgid "Le chef opérateur cherche encore la bonne lumière."
+msgstr "The director of photography is still looking for the right light."
+
+#: locations/errors.py:38
+msgid "Les décorateurs finissent de repeindre le saloon."
+msgstr "The set painters are finishing the saloon."
+
+#: locations/errors.py:39
+msgid "Pause cantine : l'équipe revient après le dessert."
+msgstr "Lunch break: the crew will be back after dessert."
+
+#: locations/errors.py:43
+msgid "Tournage à huis clos : seule l'équipe passe le cordon."
+msgstr "Closed set: only the crew gets past the rope."
+
+#: locations/errors.py:44
+msgid "Le vigile ne vous trouve pas sur la feuille de service."
+msgstr "The guard can't find you on the call sheet."
+
+#: locations/errors.py:45
+msgid "Badge « équipe technique » obligatoire au-delà de cette porte."
+msgstr "“Crew” badge required beyond this door."
 
 #: locations/forms.py:7 templates/locations/film_map.html:20
 msgid "Titre du film"
@@ -91,15 +159,29 @@ msgid ""
 "L'identifiant Wikidata doit être au format Q suivi de chiffres (ex: Q25188)"
 msgstr "The Wikidata ID must be Q followed by digits (e.g. Q25188)"
 
-#: locations/models.py:17 templates/locations/admin_import.html:161
+#: locations/maps.py:146
+#, python-format
+msgid "%(count)d film"
+msgid_plural "%(count)d films"
+msgstr[0] "%(count)d film"
+msgstr[1] "%(count)d films"
+
+#: locations/maps.py:238
+#, python-format
+msgid "… et %(count)d autre film"
+msgid_plural "… et %(count)d autres films"
+msgstr[0] "… and %(count)d other film"
+msgstr[1] "… and %(count)d other films"
+
+#: locations/models.py:17 templates/locations/admin_import.html:162
 msgid "Film"
 msgstr "Film"
 
-#: locations/models.py:18 templates/locations/actor_import.html:161
+#: locations/models.py:18 templates/locations/actor_import.html:193
 msgid "Films"
 msgstr "Films"
 
-#: locations/models.py:33 templates/locations/actor_import.html:159
+#: locations/models.py:33 templates/locations/actor_import.html:191
 msgid "Acteur"
 msgstr "Actor"
 
@@ -128,19 +210,51 @@ msgstr "Filming location"
 msgid "Lieux de tournage"
 msgstr "Filming locations"
 
-#: locations/views.py:37
+#: locations/models.py:72
+msgid "En attente"
+msgstr "Waiting"
+
+#: locations/models.py:73
+msgid "En cours"
+msgstr "Running"
+
+#: locations/models.py:74
+msgid "Terminé"
+msgstr "Done"
+
+#: locations/models.py:75
+msgid "Échec"
+msgstr "Failed"
+
+#: locations/models.py:101
+msgid "Import de filmographie"
+msgstr "Filmography import"
+
+#: locations/models.py:102 templates/locations/actor_import.html:158
+msgid "Imports de filmographie"
+msgstr "Filmography imports"
+
+#: locations/views.py:124
 #, python-format
 msgid "%(country)s (pays)"
 msgstr "%(country)s (country)"
 
-#: locations/views.py:225
+#: locations/views.py:152
+msgid "Les lieux de tournage du cinéma"
+msgstr "Where movies were shot"
+
+#: locations/views.py:182
+msgid "Carte des lieux de tournage"
+msgstr "Filming locations map"
+
+#: locations/views.py:200
 #, python-format
 msgid ""
 "Le film %(id)s n'est pas encore dans la base de données. Utilisez la page "
 "d'import pour l'ajouter."
 msgstr "Film %(id)s is not in the database yet. Use the import page to add it."
 
-#: locations/views.py:231
+#: locations/views.py:210
 #, python-format
 msgid ""
 "Aucun film trouvé pour « %(query)s ». Importez d'abord le film via la page "
@@ -149,11 +263,7 @@ msgstr ""
 "No film found for “%(query)s”. Import the film first from the admin import "
 "page."
 
-#: locations/views.py:244
-msgid "Carte des lieux de tournage"
-msgstr "Filming locations map"
-
-#: locations/views.py:280
+#: locations/views.py:233
 #, python-format
 msgid ""
 "Aucun lieu de tournage trouvé pour %(name)s. Vérifiez que ses films ont été "
@@ -162,7 +272,11 @@ msgstr ""
 "No filming locations found for %(name)s. Check that their films were "
 "imported with their locations."
 
-#: locations/views.py:282
+#: locations/views.py:244
+msgid "Carte des tournages d'un acteur"
+msgstr "An actor's filming locations"
+
+#: locations/views.py:271
 #, python-format
 msgid ""
 "Acteur « %(name)s » non trouvé dans la base de données. Importez d'abord ses "
@@ -171,27 +285,50 @@ msgstr ""
 "Actor “%(name)s” not found in the database. Import their films first from "
 "the admin import page."
 
-#: locations/views.py:291
-msgid "Carte des tournages d'un acteur"
-msgstr "An actor's filming locations"
+#: locations/views.py:300
+msgid "Films par lieu de tournage"
+msgstr "Films by filming location"
 
-#: locations/views.py:369
-#, python-format
-msgid "%(count)d film"
-msgid_plural "%(count)d films"
-msgstr[0] "%(count)d film"
-msgstr[1] "%(count)d films"
-
-#: locations/views.py:387
+#: locations/views.py:322
 #, python-format
 msgid "Aucun lieu de tournage trouvé pour « %(name)s »."
 msgstr "No filming location found for “%(name)s”."
 
-#: locations/views.py:394
-msgid "Films par lieu de tournage"
-msgstr "Films by filming location"
+#: locations/views.py:359
+#, python-format
+msgid "Film « %(title)s » importé avec succès !"
+msgstr "Film “%(title)s” imported successfully!"
 
-#: locations/views.py:443
+#: locations/views.py:361
+#, python-format
+msgid "Film « %(title)s » mis à jour avec succès !"
+msgstr "Film “%(title)s” updated successfully!"
+
+#: locations/views.py:363
+#, python-format
+msgid "%(count)d lieu enregistré."
+msgid_plural "%(count)d lieux enregistrés."
+msgstr[0] "%(count)d location saved."
+msgstr[1] "%(count)d locations saved."
+
+#: locations/views.py:369
+#, python-format
+msgid "%(count)d acteur déjà en base lié automatiquement."
+msgid_plural "%(count)d acteurs déjà en base liés automatiquement."
+msgstr[0] "%(count)d actor already in the database linked automatically."
+msgstr[1] "%(count)d actors already in the database linked automatically."
+
+#: locations/views.py:378 locations/views.py:432
+msgid ""
+"Erreur inattendue lors de l'import. Le détail a été enregistré dans les "
+"journaux."
+msgstr "Unexpected error during the import. The details were written to the logs."
+
+#: locations/views.py:384
+msgid "Import de données Wikidata"
+msgstr "Wikidata data import"
+
+#: locations/views.py:411
 #, python-format
 msgid ""
 "Les films de « %(name)s » n'ont pas pu être vérifiés (%(error)s). Relancez "
@@ -200,136 +337,168 @@ msgstr ""
 "The films of “%(name)s” could not be checked (%(error)s). Try the re-import "
 "again later."
 
-#: locations/views.py:456
+#: locations/views.py:416
 #, python-format
 msgid "Acteur « %(name)s » importé avec succès !"
 msgstr "Actor “%(name)s” imported successfully!"
 
-#: locations/views.py:458
+#: locations/views.py:418
 #, python-format
 msgid "Acteur « %(name)s » mis à jour avec succès !"
 msgstr "Actor “%(name)s” updated successfully!"
 
-#: locations/views.py:461
+#: locations/views.py:421
 #, python-format
 msgid "%(count)d film en base lié."
 msgid_plural "%(count)d films en base liés."
 msgstr[0] "%(count)d film in the database linked."
 msgstr[1] "%(count)d films in the database linked."
 
-#: locations/views.py:466
+#: locations/views.py:426
 msgid "Aucun film en base ne correspond à sa filmographie."
 msgstr "No film in the database matches their filmography."
 
-#: locations/views.py:475
-#, python-format
-msgid "Erreur inattendue : %(error)s"
-msgstr "Unexpected error: %(error)s"
-
-#: locations/views.py:481 templates/locations/actor_import.html:5
+#: locations/views.py:438 templates/locations/actor_import.html:5
 msgid "Import acteur Wikidata"
 msgstr "Wikidata actor import"
 
-#: locations/views.py:496
+#: locations/views.py:454
+#, python-format
+msgid "Import de la filmographie de « %(name)s » lancé."
+msgstr "Filmography import started for “%(name)s”."
+
+#: locations/views.py:456
+#, python-format
+msgid "La filmographie de « %(name)s » est déjà en cours d'import."
+msgstr "The filmography of “%(name)s” is already being imported."
+
+#: locations/views.py:462 templates/locations/actor_import.html:172
+#, python-format
+msgid "Échec : %(error)s"
+msgstr "Failed: %(error)s"
+
+#: locations/views.py:466
+#, python-format
+msgid "%(count)d nouveau film importé."
+msgid_plural "%(count)d nouveaux films importés."
+msgstr[0] "%(count)d new film imported."
+msgstr[1] "%(count)d new films imported."
+
+#: locations/views.py:470
+#, python-format
+msgid "%(count)d film n'a pas pu être importé."
+msgid_plural "%(count)d films n'ont pas pu être importés."
+msgstr[0] "%(count)d film could not be imported."
+msgstr[1] "%(count)d films could not be imported."
+
+#: locations/views.py:500
+msgid "Wikidata ne répond pas, réessayez dans un instant."
+msgstr "Wikidata is not responding, try again in a moment."
+
+#: locations/views.py:515
 #, python-format
 msgid "Film « %(title)s » supprimé."
 msgstr "Film “%(title)s” deleted."
 
-#: locations/views.py:507
+#: locations/views.py:526
 #, python-format
 msgid "Acteur « %(name)s » supprimé."
 msgstr "Actor “%(name)s” deleted."
 
-#: locations/views.py:579
-#, python-format
-msgid "Film « %(title)s » importé avec succès !"
-msgstr "Film “%(title)s” imported successfully!"
-
-#: locations/views.py:581
-#, python-format
-msgid "Film « %(title)s » mis à jour avec succès !"
-msgstr "Film “%(title)s” updated successfully!"
-
-#: locations/views.py:583
-#, python-format
-msgid "%(count)d lieu enregistré."
-msgid_plural "%(count)d lieux enregistrés."
-msgstr[0] "%(count)d location saved."
-msgstr[1] "%(count)d locations saved."
-
-#: locations/views.py:589
-#, python-format
-msgid "%(count)d acteur déjà en base lié automatiquement."
-msgid_plural "%(count)d acteurs déjà en base liés automatiquement."
-msgstr[0] "%(count)d actor already in the database linked automatically."
-msgstr[1] "%(count)d actors already in the database linked automatically."
-
-#: locations/views.py:601
-#, python-format
-msgid "Erreur inattendue lors de l'import : %(error)s"
-msgstr "Unexpected error during import: %(error)s"
-
-#: locations/views.py:607
-msgid "Import de données Wikidata"
-msgstr "Wikidata data import"
-
-#: locations/wikidata_service.py:66 locations/wikidata_service.py:152
+#: locations/wikidata_service.py:64 locations/wikidata_service.py:150
 #, python-format
 msgid "Impossible de récupérer les données pour %(id)s : %(error)s"
 msgstr "Could not fetch data for %(id)s: %(error)s"
 
-#: locations/wikidata_service.py:69
+#: locations/wikidata_service.py:67
 #, python-format
 msgid "Aucun résultat trouvé pour %(id)s. Vérifiez l'identifiant Wikidata."
 msgstr "No result found for %(id)s. Check the Wikidata ID."
 
-#: locations/wikidata_service.py:136
+#: locations/wikidata_service.py:134
 #, python-format
 msgid ""
 "Titre non trouvé pour %(id)s. Cet identifiant n'est peut-être pas un film."
 msgstr "No title found for %(id)s. This ID may not be a film."
 
-#: locations/wikidata_service.py:200
+#: locations/wikidata_service.py:198
 #, python-format
 msgid "Acteur non trouvé pour %(id)s."
 msgstr "No actor found for %(id)s."
+
+#: templates/403.html:3
+msgid "Accès réservé"
+msgstr "Restricted access"
+
+#: templates/403.html:4
+msgid "Tournage en cours"
+msgstr "Now filming"
+
+#: templates/403.html:4
+msgid "Accès réservé à l'équipe"
+msgstr "Crew only"
+
+#: templates/403.html:5
+msgid "Plateau fermé : accès réservé à l'équipe"
+msgstr "Closed set: crew only"
+
+#: templates/403.html:6
+msgid ""
+"Cette partie du site est réservée à l'équipe de production. Si vous en "
+"faites partie, connectez-vous avec un compte qui en a les droits."
+msgstr "This part of the site is for the production crew. If you are one of them, log in with an account that has the rights."
+
+#: templates/403.html:13 templates/500.html:50 templates/errors/lockout.html:15
+#: templates/locations/login.html:89
+msgid "Retour au site"
+msgstr "Back to the site"
+
+#: templates/403.html:17
+msgid "Changer de compte"
+msgstr "Switch account"
 
 #: templates/404.html:3
 msgid "Lieu introuvable"
 msgstr "Location not found"
 
-#: templates/404.html:5
-msgid "Hors champ"
-msgstr "Off screen"
+#: templates/404.html:64
+msgid "Vous êtes ici… et personne n'y a jamais tourné"
+msgstr "You are here… and nobody ever shot a film here"
 
-#: templates/404.html:6
-msgid "Ce décor n'existe pas"
-msgstr "This set doesn't exist"
-
-#: templates/404.html:7
+#: templates/404.html:65
 msgid ""
-"Aucun tournage n'a eu lieu à cette adresse : la scène a peut-être été coupée "
-"au montage, ou l'équipe a déménagé le plateau. Reprenez le repérage depuis "
-"l'une des cartes."
-msgstr "Nothing was ever shot at this address: the scene may have been cut in the edit, or the crew moved the set. Start your location scouting again from one of the maps."
+"Cette adresse mène tout droit à l'« île Nulle » (0° N, 0° E), l'îlot "
+"imaginaire du golfe de Guinée où échouent les coordonnées perdues. Pas un "
+"seul film n'y a été tourné."
+msgstr "This address leads straight to “Null Island” (0° N, 0° E), the imaginary islet in the Gulf of Guinea where lost coordinates wash up. Not a single film was ever shot there."
 
-#: templates/404.html:14 templates/base.html:153
+#: templates/404.html:74
+#, python-format
+msgid ""
+"Prochain repérage conseillé : <a href=\"%(loc_url)s\">%(name)s</a>, où l'on "
+"a tourné <em>%(title)s</em>."
+msgid_plural ""
+"Prochain repérage conseillé : <a href=\"%(loc_url)s\">%(name)s</a>, où "
+"%(counter)s films ont été tournés, dont <em>%(title)s</em>."
+msgstr[0] "Next location to scout: <a href=\"%(loc_url)s\">%(name)s</a>, where <em>%(title)s</em> was shot."
+msgstr[1] "Next location to scout: <a href=\"%(loc_url)s\">%(name)s</a>, where %(counter)s films were shot, including <em>%(title)s</em>."
+
+#: templates/404.html:85 templates/locations/home.html:5
+msgid "Carte du monde"
+msgstr "World map"
+
+#: templates/404.html:89 templates/base.html:161
 #: templates/locations/film_map.html:4 templates/locations/film_map.html:5
 msgid "Carte d'un film"
 msgstr "Film map"
 
-#: templates/404.html:18 templates/base.html:160
-#: templates/locations/actor_map.html:4 templates/locations/actor_map.html:5
-msgid "Carte d'un acteur"
-msgstr "Actor map"
-
-#: templates/404.html:22 templates/base.html:167
+#: templates/404.html:93 templates/base.html:175
 #: templates/locations/location_films.html:4
 #: templates/locations/location_films.html:5
 msgid "Films par lieu"
 msgstr "Films by location"
 
-#: templates/404.html:25
+#: templates/404.html:96
 #, python-format
 msgid "Adresse demandée : <code>%(request_path)s</code>"
 msgstr "Requested address: <code>%(request_path)s</code>"
@@ -338,109 +507,236 @@ msgstr "Requested address: <code>%(request_path)s</code>"
 msgid "Incident sur le plateau"
 msgstr "Trouble on set"
 
-#: templates/500.html:6
+#: templates/500.html:37
 msgid "Coupez !"
 msgstr "Cut!"
 
-#: templates/500.html:7
-msgid "Coupez ! Incident sur le plateau"
-msgstr "Cut! Trouble on set"
+#: templates/500.html:38
+msgid "Coupez ! La bobine a brûlé"
+msgstr "Cut! The reel burned"
 
-#: templates/500.html:8
+#: templates/500.html:39
 msgid ""
-"Un projecteur a sauté pendant la prise. L'équipe technique a été prévenue et "
-"remet le décor en place : réessayez dans un instant."
-msgstr "A spotlight blew during the take. The crew has been told and is putting the set back together: try again in a moment."
+"La pellicule est restée coincée devant la lampe du projecteur. L'équipe "
+"technique a été prévenue et recolle la bande : réessayez dans un instant."
+msgstr "The film got stuck in front of the projector lamp. The crew has been told and is splicing the reel back together: try again in a moment."
 
-#: templates/500.html:15
+#: templates/500.html:46
 msgid "Nouvelle prise"
 msgstr "Another take"
-
-#: templates/500.html:19 templates/locations/login.html:88
-msgid "Retour au site"
-msgstr "Back to the site"
 
 #: templates/503.html:4
 msgid "Tournage en pause"
 msgstr "Shooting on hold"
 
-#: templates/503.html:7
-msgid "Entracte"
-msgstr "Intermission"
+#: templates/503.html:72
+msgid "Silence sur le plateau… on installe le décor"
+msgstr "Quiet on set… we're building the scenery"
 
-#: templates/503.html:8
-msgid "Tournage en pause, on installe le décor"
-msgstr "Shooting on hold while we build the set"
-
-#: templates/503.html:9
+#: templates/503.html:73
 msgid ""
 "Le site est en maintenance : l'équipe repeint les décors et recharge les "
 "bobines. Le tournage reprend très vite."
-msgstr "The site is under maintenance: the crew is repainting the sets and loading new reels. Shooting resumes very soon."
+msgstr ""
+"The site is under maintenance: the crew is repainting the sets and loading "
+"new reels. Shooting resumes very soon."
 
-#: templates/503.html:16
+#: templates/503.html:80
 msgid "Moteur… action !"
 msgstr "Roll camera… action!"
 
-#: templates/503.html:19
+#: templates/503.html:83
 msgid "Cette page se recharge automatiquement toutes les deux minutes."
 msgstr "This page reloads automatically every two minutes."
 
-#: templates/base.html:83 templates/base.html:196
+#: templates/base.html:84 templates/base.html:154 templates/base.html:206
+#: templates/locations/home.html:4
 msgid "Accueil"
 msgstr "Home"
 
-#: templates/base.html:120
+#: templates/base.html:121
 msgid "Import film"
 msgstr "Import film"
 
-#: templates/base.html:127 templates/locations/actor_import.html:4
+#: templates/base.html:128 templates/locations/actor_import.html:4
 msgid "Import acteur"
 msgstr "Import actor"
 
-#: templates/base.html:134
+#: templates/base.html:135
 msgid "Admin Django"
 msgstr "Django admin"
 
-#: templates/base.html:143
+#: templates/base.html:144
 msgid "Déconnexion"
 msgstr "Log out"
 
-#: templates/base.html:174
+#: templates/base.html:168 templates/locations/actor_map.html:4
+#: templates/locations/actor_map.html:5
+msgid "Carte d'un acteur"
+msgstr "Actor map"
+
+#: templates/base.html:183
 msgid "Administration"
 msgstr "Administration"
 
-#: templates/base.html:214
+#: templates/base.html:224
 msgid "Fermer"
 msgstr "Close"
 
-#: templates/base.html:230 templates/errors/base_error.html:176
+#: templates/base.html:240 templates/errors/base_error.html:202
 msgid "Données issues de"
 msgstr "Data from"
 
-#: templates/base.html:232
+#: templates/base.html:242
 msgid "Cartes"
 msgstr "Maps"
 
-#: templates/errors/base_error.html:160
+#: templates/errors/base_error.html:183
 msgid "Production"
 msgstr "Production"
 
-#: templates/errors/base_error.html:161
+#: templates/errors/base_error.html:184
 msgid "Scène"
 msgstr "Scene"
 
-#: templates/errors/base_error.html:162
+#: templates/errors/base_error.html:185
 msgid "Prise"
 msgstr "Take"
 
-#: templates/errors/base_error.html:163
+#: templates/errors/base_error.html:186
 msgid "Plan"
 msgstr "Shot"
+
+#: templates/errors/base_error.html:193
+#, python-format
+msgid "« %(quote)s »"
+msgstr "“%(quote)s”"
+
+#: templates/errors/lockout.html:3
+msgid "Trop de tentatives"
+msgstr "Too many attempts"
+
+#: templates/errors/lockout.html:6
+msgid "Pause forcée"
+msgstr "Forced break"
+
+#: templates/errors/lockout.html:7
+msgid "Cinq prises ratées : le réalisateur vous met en pause"
+msgstr "Five bad takes: the director is giving you a break"
+
+#: templates/errors/lockout.html:8
+msgid ""
+"Trop de mots de passe incorrects pour ce compte. Par sécurité, la connexion "
+"est bloquée pendant une heure. Profitez-en pour relire votre texte."
+msgstr "Too many wrong passwords for this account. For security, logging in is blocked for one hour. Use the time to go over your lines."
+
+#: templates/includes/candidates.html:5
+msgid "Plusieurs résultats : lequel ?"
+msgstr "Several matches: which one?"
+
+#: templates/includes/candidates.html:15
+#, python-format
+msgid "né·e en %(year)s"
+msgstr "born %(year)s"
+
+#: templates/includes/candidates.html:20
+msgid "D'autres résultats existent : précisez la recherche."
+msgstr "There are more matches: refine your search."
+
+#: templates/includes/db_list.html:17
+#, python-format
+msgid ""
+"%(shown)s sur %(total)s affichés : tapez dans le filtre pour chercher dans "
+"toute la liste."
+msgstr "%(shown)s of %(total)s shown: type in the filter to search the whole list."
 
 #: templates/includes/language_switch.html:7
 msgid "Langue"
 msgstr "Language"
+
+#: templates/includes/list_actors.html:5
+#, python-format
+msgid "%(counter)s film en base"
+msgid_plural "%(counter)s films en base"
+msgstr[0] "%(counter)s film in the database"
+msgstr[1] "%(counter)s films in the database"
+
+#: templates/includes/list_actors.html:9
+msgid "Aucun acteur en base."
+msgstr "No actors in the database."
+
+#: templates/includes/list_films.html:5 templates/locations/home.html:97
+#, python-format
+msgid "%(counter)s lieu de tournage"
+msgid_plural "%(counter)s lieux de tournage"
+msgstr[0] "%(counter)s filming location"
+msgstr[1] "%(counter)s filming locations"
+
+#: templates/includes/list_films.html:9
+msgid "Aucun film en base."
+msgstr "No films in the database."
+
+#: templates/includes/list_locations.html:5
+#, python-format
+msgid "%(counter)s film tourné ici"
+msgid_plural "%(counter)s films tournés ici"
+msgstr[0] "%(counter)s film shot here"
+msgstr[1] "%(counter)s films shot here"
+
+#: templates/includes/list_locations.html:9
+msgid "Aucun lieu en base."
+msgstr "No locations in the database."
+
+#: templates/includes/list_more.html:1
+#, python-format
+msgid "… et %(counter)s autre : affinez le filtre."
+msgid_plural "… et %(counter)s autres : affinez le filtre."
+msgstr[0] "… and %(counter)s more: refine the filter."
+msgstr[1] "… and %(counter)s more: refine the filter."
+
+#: templates/includes/wikidata_search.html:6
+msgid "Chercher un film par son titre"
+msgstr "Search a film by title"
+
+#: templates/includes/wikidata_search.html:6
+msgid "Chercher un acteur par son nom"
+msgstr "Search an actor by name"
+
+#: templates/includes/wikidata_search.html:10
+msgid "Ex : Skyfall"
+msgstr "e.g. Skyfall"
+
+#: templates/includes/wikidata_search.html:10
+msgid "Ex : Daniel Craig"
+msgstr "e.g. Daniel Craig"
+
+#: templates/includes/wikidata_search.html:13
+msgid "Wikidata"
+msgstr "Wikidata"
+
+#: templates/includes/wikidata_search.html:19
+msgid "ou"
+msgstr "or"
+
+#: templates/includes/wikidata_search.html:27
+msgid "Recherche sur Wikidata…"
+msgstr "Searching Wikidata…"
+
+#: templates/includes/wikidata_search.html:28
+msgid "Aucun résultat sur Wikidata."
+msgstr "No results on Wikidata."
+
+#: templates/includes/wikidata_search.html:29
+msgid "déjà en base"
+msgstr "already in the database"
+
+#: templates/includes/wikidata_search.html:30
+msgid "Importer"
+msgstr "Import"
+
+#: templates/includes/wikidata_search.html:31
+msgid "Ré-importer"
+msgstr "Re-import"
 
 #: templates/locations/actor_import.html:14
 msgid "Importer un acteur depuis Wikidata"
@@ -457,17 +753,17 @@ msgstr ""
 "Filming locations are not imported here (use <a "
 "href=\"%(import_url)s\">Import film</a> for that)."
 
-#: templates/locations/actor_import.html:44
+#: templates/locations/actor_import.html:45
 msgid "Importer l'acteur"
 msgstr "Import actor"
 
-#: templates/locations/actor_import.html:54
-#: templates/locations/admin_import.html:52
+#: templates/locations/actor_import.html:55
+#: templates/locations/admin_import.html:53
 msgid "Comment trouver un identifiant Wikidata ?"
 msgstr "How do I find a Wikidata ID?"
 
-#: templates/locations/actor_import.html:59
-#: templates/locations/admin_import.html:57
+#: templates/locations/actor_import.html:60
+#: templates/locations/admin_import.html:58
 msgid ""
 "Allez sur <a href=\"https://www.wikidata.org\" target=\"_blank\">www."
 "wikidata.org</a>"
@@ -475,100 +771,126 @@ msgstr ""
 "Go to <a href=\"https://www.wikidata.org\" target=\"_blank\">www.wikidata."
 "org</a>"
 
-#: templates/locations/actor_import.html:60
+#: templates/locations/actor_import.html:61
 msgid "Cherchez l'acteur dans la barre de recherche"
 msgstr "Search for the actor in the search bar"
 
-#: templates/locations/actor_import.html:61
+#: templates/locations/actor_import.html:62
 msgid "Cliquez sur son nom dans les résultats"
 msgstr "Click their name in the results"
 
-#: templates/locations/actor_import.html:62
-#: templates/locations/admin_import.html:60
+#: templates/locations/actor_import.html:63
+#: templates/locations/admin_import.html:61
 msgid "L'identifiant apparaît dans l'URL :"
 msgstr "The ID appears in the URL:"
 
-#: templates/locations/actor_import.html:65
+#: templates/locations/actor_import.html:66
 msgid "Acteurs populaires à tester :"
 msgstr "Popular actors to try:"
 
-#: templates/locations/actor_import.html:95
-#: templates/locations/admin_import.html:93
+#: templates/locations/actor_import.html:96
+#: templates/locations/admin_import.html:94
 msgid "Import réussi"
 msgstr "Import successful"
 
-#: templates/locations/actor_import.html:112
-#: templates/locations/actor_map.html:89
+#: templates/locations/actor_import.html:113
+#: templates/locations/actor_map.html:71
 msgid "Naissance :"
 msgstr "Born:"
 
-#: templates/locations/actor_import.html:124
+#: templates/locations/actor_import.html:125
 #, python-format
 msgid "%(counter)s film lié"
 msgid_plural "%(counter)s films liés"
 msgstr[0] "%(counter)s linked film"
 msgstr[1] "%(counter)s linked films"
 
-#: templates/locations/actor_import.html:127
-#: templates/locations/admin_import.html:128
+#: templates/locations/actor_import.html:128
+#: templates/locations/admin_import.html:129
 msgid "Nouveau !"
 msgstr "New!"
 
-#: templates/locations/actor_import.html:129
-#: templates/locations/admin_import.html:130
+#: templates/locations/actor_import.html:130
+#: templates/locations/admin_import.html:131
 msgid "Mis à jour"
 msgstr "Updated"
 
-#: templates/locations/actor_import.html:137
-#: templates/locations/admin_import.html:138
+#: templates/locations/actor_import.html:138
+#: templates/locations/admin_import.html:139
 msgid "Voir sur la carte"
 msgstr "View on map"
 
-#: templates/locations/actor_import.html:140
+#: templates/locations/actor_import.html:143
+#: templates/locations/actor_import.html:221
+msgid "Importer toute sa filmographie"
+msgstr "Import the whole filmography"
+
+#: templates/locations/actor_import.html:147
 msgid "Importer un autre acteur"
 msgstr "Import another actor"
 
-#: templates/locations/actor_import.html:151
+#: templates/locations/actor_import.html:172
+#, python-format
+msgid "%(counter)s nouveau film importé."
+msgid_plural "%(counter)s nouveaux films importés."
+msgstr[0] "%(counter)s new film imported."
+msgstr[1] "%(counter)s new films imported."
+
+#: templates/locations/actor_import.html:172
+#, python-format
+msgid "%(counter)s film n'a pas pu être importé."
+msgid_plural "%(counter)s films n'ont pas pu être importés."
+msgstr[0] "%(counter)s film could not be imported."
+msgstr[1] "%(counter)s films could not be imported."
+
+#: templates/locations/actor_import.html:183
 msgid "Acteurs récemment importés"
 msgstr "Recently imported actors"
 
-#: templates/locations/actor_import.html:160
+#: templates/locations/actor_import.html:192
 msgid "ID Wikidata"
 msgstr "Wikidata ID"
 
-#: templates/locations/actor_import.html:162
-#: templates/locations/admin_import.html:164
+#: templates/locations/actor_import.html:194
+#: templates/locations/admin_import.html:165
 msgid "Action"
 msgstr "Action"
 
-#: templates/locations/actor_import.html:183
-#: templates/locations/admin_import.html:193
+#: templates/locations/actor_import.html:215
+#: templates/locations/admin_import.html:194
 msgid "Voir la carte"
 msgstr "View map"
 
-#: templates/locations/actor_import.html:187
+#: templates/locations/actor_import.html:219
+#, python-format
+msgid ""
+"Importer depuis Wikidata tous les films de %(name)s qui ont des lieux de "
+"tournage ?"
+msgstr "Import from Wikidata every film of %(name)s that has filming locations?"
+
+#: templates/locations/actor_import.html:226
 #, python-format
 msgid ""
 "Ré-importer %(name)s depuis Wikidata ? Les données existantes seront mises à "
 "jour."
 msgstr "Re-import %(name)s from Wikidata? Existing data will be updated."
 
-#: templates/locations/actor_import.html:190
-#: templates/locations/admin_import.html:200
+#: templates/locations/actor_import.html:229
+#: templates/locations/admin_import.html:201
 msgid "Ré-importer depuis Wikidata"
 msgstr "Re-import from Wikidata"
 
-#: templates/locations/actor_import.html:195
+#: templates/locations/actor_import.html:234
 #, python-format
 msgid "Supprimer %(name)s ?"
 msgstr "Delete %(name)s?"
 
-#: templates/locations/actor_import.html:197
-#: templates/locations/admin_import.html:207
+#: templates/locations/actor_import.html:236
+#: templates/locations/admin_import.html:208
 msgid "Supprimer"
 msgstr "Delete"
 
-#: templates/locations/actor_import.html:209
+#: templates/locations/actor_import.html:248
 msgid "Aucun acteur importé pour le moment."
 msgstr "No actors imported yet."
 
@@ -588,61 +910,50 @@ msgstr "Searches the local database (already imported actors)"
 msgid "Afficher sur la carte"
 msgstr "Show on map"
 
-#: templates/locations/actor_map.html:43
+#: templates/locations/actor_map.html:41
 msgid "Acteurs en base"
 msgstr "Actors in the database"
 
-#: templates/locations/actor_map.html:48 templates/locations/film_map.html:50
+#: templates/locations/actor_map.html:41 templates/locations/film_map.html:43
 msgid "Filtrer la liste…"
 msgstr "Filter the list…"
 
-#: templates/locations/actor_map.html:55
-#, python-format
-msgid "%(counter)s film en base"
-msgid_plural "%(counter)s films en base"
-msgstr[0] "%(counter)s film in the database"
-msgstr[1] "%(counter)s films in the database"
-
-#: templates/locations/actor_map.html:59
-msgid "Aucun acteur en base."
-msgstr "No actors in the database."
-
-#: templates/locations/actor_map.html:66
+#: templates/locations/actor_map.html:48
 msgid "Non trouvé"
 msgstr "Not found"
 
-#: templates/locations/actor_map.html:69
-#: templates/locations/location_films.html:67
+#: templates/locations/actor_map.html:51
+#: templates/locations/location_films.html:47
 msgid "Importer des films"
 msgstr "Import films"
 
-#: templates/locations/actor_map.html:89
-#: templates/locations/admin_import.html:109
-#: templates/locations/film_map.html:91
+#: templates/locations/actor_map.html:71
+#: templates/locations/admin_import.html:110
+#: templates/locations/film_map.html:73
 msgid "Inconnue"
 msgstr "Unknown"
 
-#: templates/locations/actor_map.html:92 templates/locations/film_map.html:94
+#: templates/locations/actor_map.html:74 templates/locations/film_map.html:76
 msgid "Wikidata :"
 msgstr "Wikidata:"
 
-#: templates/locations/actor_map.html:98
+#: templates/locations/actor_map.html:80
 msgid "Films :"
 msgstr "Films:"
 
-#: templates/locations/actor_map.html:102 templates/locations/film_map.html:100
+#: templates/locations/actor_map.html:84 templates/locations/film_map.html:82
 msgid "Lieux de tournage :"
 msgstr "Filming locations:"
 
-#: templates/locations/actor_map.html:112
+#: templates/locations/actor_map.html:94
 msgid "Filmographie (en base)"
 msgstr "Filmography (in database)"
 
-#: templates/locations/actor_map.html:133
+#: templates/locations/actor_map.html:115
 msgid "Information"
 msgstr "Information"
 
-#: templates/locations/actor_map.html:137
+#: templates/locations/actor_map.html:119
 msgid ""
 "La carte affiche tous les lieux de tournage des films de cet acteur "
 "<strong>déjà importés</strong> dans la base de données."
@@ -650,7 +961,7 @@ msgstr ""
 "The map shows every filming location of this actor's films <strong>already "
 "imported</strong> into the database."
 
-#: templates/locations/actor_map.html:144
+#: templates/locations/actor_map.html:126
 #, python-format
 msgid ""
 "Pour obtenir plus de films, utilisez la page <a "
@@ -659,28 +970,28 @@ msgstr ""
 "To get more films, use the <a href=\"%(import_url)s\">Wikidata import</a> "
 "page."
 
-#: templates/locations/actor_map.html:160
+#: templates/locations/actor_map.html:142
 #, python-format
 msgid "Tournages de %(name)s"
 msgstr "Filming locations of %(name)s"
 
-#: templates/locations/actor_map.html:161
-#: templates/locations/location_films.html:110
+#: templates/locations/actor_map.html:143
+#: templates/locations/location_films.html:97
 #, python-format
 msgid "%(counter)s film"
 msgid_plural "%(counter)s films"
 msgstr[0] "%(counter)s film"
 msgstr[1] "%(counter)s films"
 
-#: templates/locations/actor_map.html:163 templates/locations/film_map.html:164
+#: templates/locations/actor_map.html:145 templates/locations/film_map.html:146
 msgid "Carte interactive"
 msgstr "Interactive map"
 
-#: templates/locations/actor_map.html:176
+#: templates/locations/actor_map.html:158
 msgid "Aucun acteur sélectionné"
 msgstr "No actor selected"
 
-#: templates/locations/actor_map.html:177
+#: templates/locations/actor_map.html:159
 msgid "Recherchez un acteur pour afficher l'ensemble de ses lieux de tournage."
 msgstr "Search for an actor to show all their filming locations."
 
@@ -701,75 +1012,75 @@ msgstr ""
 "Enter a film's Wikidata ID to import its data automatically: title, release "
 "date, filming locations and main cast."
 
-#: templates/locations/admin_import.html:42
+#: templates/locations/admin_import.html:43
 msgid "Importer le film"
 msgstr "Import film"
 
-#: templates/locations/admin_import.html:58
+#: templates/locations/admin_import.html:59
 msgid "Cherchez le film dans la barre de recherche"
 msgstr "Search for the film in the search bar"
 
-#: templates/locations/admin_import.html:59
+#: templates/locations/admin_import.html:60
 msgid "Cliquez sur le film dans les résultats"
 msgstr "Click the film in the results"
 
-#: templates/locations/admin_import.html:63
+#: templates/locations/admin_import.html:64
 msgid "Films populaires à tester :"
 msgstr "Popular films to try:"
 
-#: templates/locations/admin_import.html:68
-#: templates/locations/film_map.html:151
+#: templates/locations/admin_import.html:69
+#: templates/locations/film_map.html:133
 msgid "Amélie Poulain"
 msgstr "Amélie"
 
-#: templates/locations/admin_import.html:109
-#: templates/locations/film_map.html:91
+#: templates/locations/admin_import.html:110
+#: templates/locations/film_map.html:73
 msgid "Sortie :"
 msgstr "Released:"
 
-#: templates/locations/admin_import.html:120
+#: templates/locations/admin_import.html:121
 #, python-format
 msgid "%(counter)s lieu"
 msgid_plural "%(counter)s lieux"
 msgstr[0] "%(counter)s location"
 msgstr[1] "%(counter)s locations"
 
-#: templates/locations/admin_import.html:124
+#: templates/locations/admin_import.html:125
 #, python-format
 msgid "%(counter)s acteur lié"
 msgid_plural "%(counter)s acteurs liés"
 msgstr[0] "%(counter)s linked actor"
 msgstr[1] "%(counter)s linked actors"
 
-#: templates/locations/admin_import.html:141
+#: templates/locations/admin_import.html:142
 msgid "Importer un autre film"
 msgstr "Import another film"
 
-#: templates/locations/admin_import.html:152
+#: templates/locations/admin_import.html:153
 msgid "Films récemment importés"
 msgstr "Recently imported films"
 
-#: templates/locations/admin_import.html:163
+#: templates/locations/admin_import.html:164
 msgid "Lieux"
 msgstr "Locations"
 
-#: templates/locations/admin_import.html:197
+#: templates/locations/admin_import.html:198
 #, python-format
 msgid ""
 "Ré-importer %(title)s depuis Wikidata ? Les données existantes seront mises "
 "à jour."
 msgstr "Re-import %(title)s from Wikidata? Existing data will be updated."
 
-#: templates/locations/admin_import.html:205
+#: templates/locations/admin_import.html:206
 #, python-format
 msgid "Supprimer %(title)s ?"
 msgstr "Delete %(title)s?"
 
-#: templates/locations/admin_import.html:219
+#: templates/locations/admin_import.html:220
 msgid "Aucun film importé pour le moment."
 msgstr "No films imported yet."
 
-#: templates/locations/admin_import.html:220
+#: templates/locations/admin_import.html:221
 msgid "Utilisez le formulaire ci-contre pour commencer !"
 msgstr "Use the form to get started!"
 
@@ -788,38 +1099,27 @@ msgid ""
 msgstr ""
 "e.g. <code>Q25188</code> for Inception, <code>Q484048</code> for Amélie"
 
-#: templates/locations/film_map.html:45
+#: templates/locations/film_map.html:43
 msgid "Films en base"
 msgstr "Films in the database"
 
-#: templates/locations/film_map.html:57
-#, python-format
-msgid "%(counter)s lieu de tournage"
-msgid_plural "%(counter)s lieux de tournage"
-msgstr[0] "%(counter)s filming location"
-msgstr[1] "%(counter)s filming locations"
-
-#: templates/locations/film_map.html:61
-msgid "Aucun film en base."
-msgstr "No films in the database."
-
-#: templates/locations/film_map.html:68
+#: templates/locations/film_map.html:50
 msgid "Erreur"
 msgstr "Error"
 
-#: templates/locations/film_map.html:71
+#: templates/locations/film_map.html:53
 msgid "Importer ce film"
 msgstr "Import this film"
 
-#: templates/locations/film_map.html:110
+#: templates/locations/film_map.html:92
 msgid "Liste des lieux"
 msgstr "Locations"
 
-#: templates/locations/film_map.html:138
+#: templates/locations/film_map.html:120
 msgid "Astuce"
 msgstr "Tip"
 
-#: templates/locations/film_map.html:142
+#: templates/locations/film_map.html:124
 msgid ""
 "Pour trouver l'identifiant Wikidata d'un film, cherchez-le sur <a "
 "href=\"https://www.wikidata.org\" target=\"_blank\">wikidata.org</a> et "
@@ -829,29 +1129,73 @@ msgstr ""
 "wikidata.org\" target=\"_blank\">wikidata.org</a> and copy the <code>Q...</"
 "code> code from the URL."
 
-#: templates/locations/film_map.html:148
+#: templates/locations/film_map.html:130
 msgid "Exemples populaires :"
 msgstr "Popular examples:"
 
-#: templates/locations/film_map.html:152
+#: templates/locations/film_map.html:134
 msgid "Le Seigneur des Anneaux"
 msgstr "The Lord of the Rings"
 
-#: templates/locations/film_map.html:164
+#: templates/locations/film_map.html:146
 #, python-format
 msgid "Lieux de tournage : %(title)s"
 msgstr "Filming locations: %(title)s"
 
-#: templates/locations/film_map.html:176
+#: templates/locations/film_map.html:158
 msgid "Aucun film sélectionné"
 msgstr "No film selected"
 
-#: templates/locations/film_map.html:177
+#: templates/locations/film_map.html:159
 msgid ""
 "Recherchez un film par titre ou identifiant Wikidata pour afficher ses lieux "
 "de tournage."
 msgstr ""
 "Search for a film by title or Wikidata ID to show its filming locations."
+
+#: templates/locations/home.html:19
+msgid "film"
+msgid_plural "films"
+msgstr[0] "film"
+msgstr[1] "films"
+
+#: templates/locations/home.html:25
+msgid "acteur ou actrice"
+msgid_plural "acteurs et actrices"
+msgstr[0] "actor"
+msgstr[1] "actors"
+
+#: templates/locations/home.html:31
+msgid "lieu de tournage"
+msgid_plural "lieux de tournage"
+msgstr[0] "filming location"
+msgstr[1] "filming locations"
+
+#: templates/locations/home.html:37
+msgid "pays"
+msgid_plural "pays"
+msgstr[0] "country"
+msgstr[1] "countries"
+
+#: templates/locations/home.html:47
+msgid "Tous les tournages de la base"
+msgstr "Every filming location in the database"
+
+#: templates/locations/home.html:56
+msgid "La carte est encore vide"
+msgstr "The map is still empty"
+
+#: templates/locations/home.html:57
+msgid "Importez un premier film pour voir apparaître ses lieux de tournage."
+msgstr "Import a first film to see its filming locations appear."
+
+#: templates/locations/home.html:69
+msgid "Pays les plus filmés"
+msgstr "Most filmed countries"
+
+#: templates/locations/home.html:85
+msgid "Derniers films ajoutés"
+msgstr "Latest films added"
 
 #: templates/locations/location_films.html:14
 msgid "Rechercher un lieu"
@@ -869,87 +1213,76 @@ msgstr "Partial, case-insensitive search"
 msgid "Rechercher"
 msgstr "Search"
 
-#: templates/locations/location_films.html:41
+#: templates/locations/location_films.html:39
 msgid "Lieux en base"
 msgstr "Locations in the database"
 
-#: templates/locations/location_films.html:46
+#: templates/locations/location_films.html:39
 msgid "Filtrer par lieu ou pays…"
 msgstr "Filter by location or country…"
 
-#: templates/locations/location_films.html:53
-#, python-format
-msgid "%(counter)s film tourné ici"
-msgid_plural "%(counter)s films tournés ici"
-msgstr[0] "%(counter)s film shot here"
-msgstr[1] "%(counter)s films shot here"
-
-#: templates/locations/location_films.html:57
-msgid "Aucun lieu en base."
-msgstr "No locations in the database."
-
-#: templates/locations/location_films.html:64
+#: templates/locations/location_films.html:44
 msgid "Aucun résultat"
 msgstr "No results"
 
-#: templates/locations/location_films.html:75
+#: templates/locations/location_films.html:55
 msgid "Résultats"
 msgstr "Results"
 
-#: templates/locations/location_films.html:80
+#: templates/locations/location_films.html:60
 msgid "Films trouvés :"
 msgstr "Films found:"
 
-#: templates/locations/location_films.html:90
+#: templates/locations/location_films.html:77
 msgid "Exemples"
 msgstr "Examples"
 
-#: templates/locations/location_films.html:93
+#: templates/locations/location_films.html:80
 msgid "Essayez de chercher :"
 msgstr "Try searching for:"
 
-#: templates/locations/location_films.html:95
+#: templates/locations/location_films.html:82
 msgid "Londres"
 msgstr "London"
 
-#: templates/locations/location_films.html:97
+#: templates/locations/location_films.html:84
 msgid "(Les résultats dépendent des films importés)"
 msgstr "(Results depend on the imported films)"
 
-#: templates/locations/location_films.html:109
+#: templates/locations/location_films.html:96
 msgid "Localisation"
 msgstr "Location"
 
-#: templates/locations/location_films.html:123
+#: templates/locations/location_films.html:110
 msgid "Recherchez un lieu de tournage"
 msgstr "Search for a filming location"
 
-#: templates/locations/location_films.html:124
+#: templates/locations/location_films.html:111
 msgid ""
 "Entrez le nom d'une ville, d'un pays ou d'un lieu pour voir tous les films y "
 "ayant été tournés."
 msgstr "Enter a city, country or place name to see every film shot there."
 
-#: templates/locations/login.html:7
+#: templates/locations/login.html:8
 msgid "Connexion"
 msgstr "Log in"
 
-#: templates/locations/login.html:50
+#: templates/locations/login.html:51
 msgid "Connexion au back office"
 msgstr "Back office login"
 
-#: templates/locations/login.html:55
+#: templates/locations/login.html:56
 msgid "Identifiant ou mot de passe incorrect."
 msgstr "Incorrect username or password."
 
-#: templates/locations/login.html:62
+#: templates/locations/login.html:63
 msgid "Identifiant"
 msgstr "Username"
 
-#: templates/locations/login.html:70
+#: templates/locations/login.html:71
 msgid "Mot de passe"
 msgstr "Password"
 
-#: templates/locations/login.html:81
+#: templates/locations/login.html:82
 msgid "Se connecter"
 msgstr "Log in"

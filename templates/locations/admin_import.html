@@ -21,6 +21,7 @@
           ses données : titre, date de sortie, lieux de tournage et acteurs principaux.
           {% endblocktrans %}
         </p>
+        {% include "includes/wikidata_search.html" %}
         <form method="post" action="{% url 'admin_import' %}">
           {% csrf_token %}
           <div class="form-group">
@@ -134,7 +135,7 @@
           </div>
         </div>
         <div class="mt-3">
-          <a href="{% url 'film_map' %}?wikidata_id={{ imported_film.wikidata_id }}" class="btn btn-sm btn-primary mr-2">
+          <a href="{% url 'film_detail' imported_film.wikidata_id %}" class="btn btn-sm btn-primary mr-2">
             <i class="fas fa-map mr-1"></i>{% trans "Voir sur la carte" %}
           </a>
           <a href="{% url 'admin_import' %}" class="btn btn-sm btn-secondary">
@@ -169,7 +170,7 @@
             <tr>
               <td class="p-1 text-center">
                 {% if film.poster_url %}
-                <img src="{{ film.poster_url }}" alt="{{ film.title }}"
+                <img src="{{ film.poster_url }}?width=80" alt="{{ film.title }}" loading="lazy"
                      style="height:48px;width:34px;object-fit:cover;border-radius:3px;">
                 {% else %}
                 <i class="fas fa-film fa-lg text-muted"></i>
@@ -187,10 +188,10 @@
                 </a>
               </td>
               <td>
-                <span class="badge badge-info">{{ film.locations.count }}</span>
+                <span class="badge badge-info">{{ film.n_locations }}</span>
               </td>
               <td>
-                <a href="{% url 'film_map' %}?wikidata_id={{ film.wikidata_id }}" class="btn btn-xs btn-primary" title="{% trans 'Voir la carte' %}">
+                <a href="{% url 'film_detail' film.wikidata_id %}" class="btn btn-xs btn-primary" title="{% trans 'Voir la carte' %}">
                   <i class="fas fa-map-marked-alt"></i>
                 </a>
                 <form method="post" action="{% url 'admin_import' %}" class="d-inline"

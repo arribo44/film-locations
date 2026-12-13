@@ -38,28 +38,10 @@
     </div>
 
     <!-- Acteurs en base -->
-    <div class="card card-secondary card-outline">
-      <div class="card-header">
-        <h3 class="card-title"><i class="fas fa-database mr-2"></i>{% trans "Acteurs en base" %}</h3>
-        <div class="card-tools"><span class="badge badge-secondary">{{ all_actors|length }}</span></div>
-      </div>
-      <div class="card-body p-2">
-        <input type="search" class="form-control form-control-sm" data-filter-list="db-actors"
-               placeholder="{% trans 'Filtrer la liste…' %}" aria-label="{% trans 'Filtrer la liste…' %}">
-      </div>
-      <div class="list-group list-group-flush db-list" id="db-actors">
-        {% for a in all_actors %}
-        <a href="{% url 'actor_map' %}?actor_id={{ a.wikidata_id }}&amp;actor_name={{ a.name|urlencode }}"
-           class="list-group-item list-group-item-action py-2{% if actor and actor.pk == a.pk %} active{% endif %}">
-          <span class="badge badge-pill {% if actor and actor.pk == a.pk %}badge-light{% else %}badge-warning{% endif %} float-right mt-1"
-                title="{% blocktrans count counter=a.n_films %}{{ counter }} film en base{% plural %}{{ counter }} films en base{% endblocktrans %}">{{ a.n_films }}</span>
-          {{ a.name }}
-        </a>
-        {% empty %}
-        <div class="list-group-item text-muted">{% trans "Aucun acteur en base." %}</div>
-        {% endfor %}
-      </div>
-    </div>
+    {% trans "Acteurs en base" as list_title %}{% trans "Filtrer la liste…" as list_placeholder %}
+    {% include "includes/db_list.html" with title=list_title placeholder=list_placeholder list_id="db-actors" items=all_actors total=all_actors_total url=all_actors_url active=actor.wikidata_id item_template="includes/list_actors.html" %}
+
+    {% if candidates %}{% include "includes/candidates.html" with kind="actor" %}{% endif %}
 
     {% if error %}
     <div class="callout callout-danger">
@@ -115,8 +97,8 @@
         <ul class="list-group list-group-flush">
           {% for film in films %}
           <li class="list-group-item">
-            <i class="fas fa-clapperboard mr-2 text-primary"></i>
-            <strong>{{ film.title }}</strong>
+            <i class="fas fa-film mr-2 text-primary"></i>
+            <strong><a href="{% url 'film_detail' film.wikidata_id %}">{{ film.title }}</a></strong>
             {% if film.release_date %}
             <span class="badge badge-light float-right">{{ film.release_date.year }}</span>
             {% endif %}

@@ -63,3 +63,40 @@ class ShootingLocation(models.Model):
         unique_together = ('wikidata_id', 'film')
         verbose_name = _('Lieu de tournage')
         verbose_name_plural = _('Lieux de tournage')
+
+
+class ImportJob(models.Model):
+    """Import d'une filmographie en tâche de fond, suivi par une barre de progression."""
+
+    class Status(models.TextChoices):
+        PENDING = 'pending', _('En attente')
+        RUNNING = 'running', _('En cours')
+        DONE = 'done', _('Terminé')
+        FAILED = 'failed', _('Échec')
+
+    actor = models.ForeignKey(Actor, on_delete=models.CASCADE, related_name='import_jobs')
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    total = models.PositiveIntegerField(default=0)
+    done = models.PositiveIntegerField(default=0)
+    imported = models.PositiveIntegerField(default=0)   # films nouveaux en base
+    errors = models.PositiveIntegerField(default=0)
+    current = models.CharField(max_length=500, blank=True)  # film en cours de traitement
+    message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    @property
+    def is_active(self):
+        return self.status in (self.Status.PENDING, self.Status.RUNNING)
+
+    @property
+    def percent(self):
+        return int(100 * self.done / self.total) if self.total else (100 if self.status == self.Status.DONE else 0)
+
+    def __str__(self):
+        return f"{self.actor.name} ({self.get_status_display()})"
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = _('Import de filmographie')
+        verbose_name_plural = _('Imports de filmographie')

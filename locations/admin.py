@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Film, Actor, FilmActor, ShootingLocation
+from .models import Actor, Film, FilmActor, ImportJob, ShootingLocation
 
 
 class ShootingLocationInline(admin.TabularInline):
@@ -41,3 +41,10 @@ class FilmActorAdmin(admin.ModelAdmin):
     list_display = ('film', 'actor')
     search_fields = ('film__title', 'actor__name')
     raw_id_fields = ('film', 'actor')
+
+
+@admin.register(ImportJob)
+class ImportJobAdmin(admin.ModelAdmin):
+    list_display = ('actor', 'status', 'done', 'total', 'imported', 'errors', 'created_at')
+    list_filter = ('status',)
+    readonly_fields = [f.name for f in ImportJob._meta.fields]

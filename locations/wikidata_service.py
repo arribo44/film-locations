@@ -9,16 +9,14 @@ import time
 from urllib.parse import quote
 
 import requests
-from SPARQLWrapper import SPARQLWrapper, JSON
 from django.utils.translation import gettext as _
 
 logger = logging.getLogger(__name__)
 
 API_ENDPOINT = "https://www.wikidata.org/w/api.php"
-SPARQL_ENDPOINT = "https://query.wikidata.org/sparql"
 USER_AGENT = "FilmLocationsApp/1.0 (Django educational project)"
 LABEL_LANGUAGES = ("fr", "en")
-COMMONS_FILE_URL = "http://commons.wikimedia.org/wiki/Special:FilePath/"
+COMMONS_FILE_URL = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 API_BATCH_SIZE = 50  # maximum d'identifiants par appel wbgetentities
 MAX_RETRIES = 2  # nouveaux essais après un HTTP 429
 MAX_RETRY_WAIT = 30  # secondes d'attente maximum demandées par Retry-After
@@ -234,45 +232,69 @@ def fetch_actor_films_in_db(actor_wikidata_id, film_wikidata_ids):
     return matched
 
 
-# --- Recherche (SPARQL) -------------------------------------------------------
+# --- Recherche plein texte (API, sans SPARQL) ----------------------------------
 
-def get_sparql_wrapper():
-    sparql = SPARQLWrapper(SPARQL_ENDPOINT)
-    sparql.addCustomHttpHeader("User-Agent", USER_AGENT)
-    sparql.setReturnFormat(JSON)
-    return sparql
-
-
-def _run_query(query, timeout=30):
-    sparql = get_sparql_wrapper()
-    sparql.setTimeout(timeout)
-    sparql.setQuery(query)
-    return sparql.query().convert().get("results", {}).get("bindings", [])
+# Filtres CirrusSearch : films, ou personnes exerçant le métier d'acteur / actrice
+SEARCH_FILTERS = {
+    'film': 'haswbstatement:P31=Q11424',
+    'actor': 'haswbstatement:P106=Q33999|P106=Q10800557|P106=Q2526255',
+}
+SEARCH_LIMIT = 8
+FILMOGRAPHY_LIMIT = 500  # garde-fou : nombre maximum de films importés en une fois
 
 
-def search_actor_on_wikidata(actor_name):
-    """Search for an actor on Wikidata by name."""
-    query = f"""
-    SELECT DISTINCT ?actor ?actorLabel WHERE {{
-      ?actor wdt:P31 wd:Q5 ;
-             wdt:P106 ?occupation .
-      VALUES ?occupation {{ wd:Q33999 wd:Q10800557 wd:Q2526255 }}
-      ?actor rdfs:label ?label .
-      FILTER(LANG(?label) IN ("fr", "en"))
-      FILTER(CONTAINS(LCASE(?label), LCASE("{actor_name}")))
-      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "fr,en" . }}
-    }}
-    LIMIT 10
+def _search_ids(srsearch, limit, timeout=20):
+    """Identifiants Q… renvoyés par la recherche plein texte de Wikidata (list=search)."""
+    ids, offset = [], 0
+    while len(ids) < limit:
+        params = {
+            "action": "query", "list": "search", "srsearch": srsearch, "srnamespace": 0,
+            "srlimit": min(500, limit - len(ids)), "sroffset": offset, "srprop": "", "format": "json",
+        }
+        response = requests.get(API_ENDPOINT, params=params, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+        response.raise_for_status()
+        payload = response.json()
+        if "error" in payload:
+            raise RuntimeError(payload["error"].get("info", payload["error"]))
+        ids += [hit["title"] for hit in payload.get("query", {}).get("search", [])]
+        if "continue" not in payload:
+            break
+        offset = payload["continue"]["sroffset"]
+    return ids
+
+
+def search_wikidata(text, kind):
     """
-    try:
-        bindings = _run_query(query)
-        return [
-            {
-                "wikidata_id": row["actor"]["value"].split("/")[-1],
-                "name": row.get("actorLabel", {}).get("value", ""),
-            }
-            for row in bindings
-        ]
-    except Exception as e:
-        logger.error(f"Actor search failed for '{actor_name}': {e}")
+    Cherche un film ou un acteur par nom. Le texte n'est jamais inséré dans une requête SPARQL :
+    il part comme simple paramètre de recherche, les guillemets et opérateurs y sont retirés.
+    Retourne une liste de dicts : wikidata_id, label, description.
+    """
+    words = ''.join(c if c.isalnum() or c in " '-." else ' ' for c in text).split()
+    if not words or kind not in SEARCH_FILTERS:
         return []
+    ids = _search_ids(f"{' '.join(words)} {SEARCH_FILTERS[kind]}", SEARCH_LIMIT)
+    if not ids:
+        return []
+    entities = _get_entities(ids, props="labels|descriptions")
+    results = []
+    for wikidata_id in ids:
+        entity = entities.get(wikidata_id, {})
+        descriptions = entity.get("descriptions", {})
+        description = next((descriptions[l]["value"] for l in LABEL_LANGUAGES if l in descriptions), "")
+        results.append({"wikidata_id": wikidata_id, "label": _label(entity) or wikidata_id, "description": description})
+    return results
+
+
+def fetch_filmography_ids(actor_wikidata_id, with_locations_only=True):
+    """
+    Films (P31 = film) dont le casting (P161) contient l'acteur ; par défaut, seulement
+    ceux qui ont au moins un lieu de tournage (P915), les seuls utiles sur une carte.
+    """
+    query = f"haswbstatement:P161={actor_wikidata_id} haswbstatement:P31=Q11424"
+    if with_locations_only:
+        query += " haswbstatement:P915"
+    try:
+        return _search_ids(query, FILMOGRAPHY_LIMIT)
+    except Exception as e:
+        logger.warning(f"Filmographie introuvable pour {actor_wikidata_id}: {e}")
+        raise RuntimeError(str(e))

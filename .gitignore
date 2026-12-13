@@ -30,3 +30,6 @@ Thumbs.db
 
 # Base de données locale (les données de démo sont dans locations/fixtures/demo.json)
 db.sqlite3
+
+# Cache des cartes
+.cache/

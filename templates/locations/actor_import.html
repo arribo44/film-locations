@@ -23,6 +23,7 @@
           (utilisez <a href="{{ import_url }}">Import film</a> pour cela).
           {% endblocktrans %}
         </p>
+        {% include "includes/wikidata_search.html" %}
         <form method="post" action="{% url 'actor_import' %}">
           {% csrf_token %}
           <div class="form-group">
@@ -133,13 +134,44 @@
           </div>
         </div>
         <div class="mt-3">
-          <a href="{% url 'actor_map' %}?actor_name={{ imported_actor.name|urlencode }}" class="btn btn-sm btn-primary mr-2">
+          <a href="{% url 'actor_detail' imported_actor.wikidata_id %}" class="btn btn-sm btn-primary mr-2">
             <i class="fas fa-map mr-1"></i>{% trans "Voir sur la carte" %}
           </a>
+          <form method="post" action="{% url 'actor_filmography' imported_actor.pk %}" class="d-inline mr-2">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-warning">
+              <i class="fas fa-layer-group mr-1"></i>{% trans "Importer toute sa filmographie" %}
+            </button>
+          </form>
           <a href="{% url 'actor_import' %}" class="btn btn-sm btn-secondary">
             <i class="fas fa-plus mr-1"></i>{% trans "Importer un autre acteur" %}
           </a>
         </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if jobs %}
+    <!-- Imports de filmographie -->
+    <div class="card card-warning card-outline" id="jobs">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fas fa-layer-group mr-2"></i>{% trans "Imports de filmographie" %}</h3>
+      </div>
+      <div class="card-body">
+        {% for job in jobs %}
+        <div class="mb-3 import-job" {% if job.is_active %}data-status-url="{% url 'import_job_status' job.pk %}"{% endif %}>
+          <div class="d-flex justify-content-between">
+            <a href="{% url 'actor_detail' job.actor.wikidata_id %}"><strong>{{ job.actor.name }}</strong></a>
+            <small class="text-muted"><span class="job-status">{{ job.get_status_display }}</span>
+              · <span class="job-count">{{ job.done }} / {{ job.total }}</span></small>
+          </div>
+          <div class="progress progress-sm mt-1">
+            <div class="progress-bar {% if job.status == 'failed' %}bg-danger{% elif job.status == 'done' %}bg-success{% else %}bg-warning progress-bar-striped progress-bar-animated{% endif %}"
+                 role="progressbar" style="width: {{ job.percent }}%" aria-valuenow="{{ job.percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <small class="text-muted job-summary">{% if job.status == 'failed' %}{% blocktrans with error=job.message %}Échec : {{ error }}{% endblocktrans %}{% elif job.status == 'done' %}{% blocktrans count counter=job.imported %}{{ counter }} nouveau film importé.{% plural %}{{ counter }} nouveaux films importés.{% endblocktrans %}{% if job.errors %} {% blocktrans count counter=job.errors %}{{ counter }} film n'a pas pu être importé.{% plural %}{{ counter }} films n'ont pas pu être importés.{% endblocktrans %}{% endif %}{% else %}{{ job.current }}{% endif %}</small>
+        </div>
+        {% endfor %}
       </div>
     </div>
     {% endif %}
@@ -177,12 +209,19 @@
                 </a>
               </td>
               <td>
-                <span class="badge badge-primary">{{ actor.actor_films.count }}</span>
+                <span class="badge badge-primary">{{ actor.n_films }}</span>
               </td>
               <td>
-                <a href="{% url 'actor_map' %}?actor_name={{ actor.name|urlencode }}" class="btn btn-xs btn-primary" title="{% trans 'Voir la carte' %}">
+                <a href="{% url 'actor_detail' actor.wikidata_id %}" class="btn btn-xs btn-primary" title="{% trans 'Voir la carte' %}">
                   <i class="fas fa-map-marked-alt"></i>
                 </a>
+                <form method="post" action="{% url 'actor_filmography' actor.pk %}" class="d-inline"
+                      onsubmit="return confirm('{% blocktrans with name=actor.name|escapejs %}Importer depuis Wikidata tous les films de {{ name }} qui ont des lieux de tournage ?{% endblocktrans %}')">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-xs btn-warning" title="{% trans 'Importer toute sa filmographie' %}">
+                    <i class="fas fa-layer-group"></i>
+                  </button>
+                </form>
                 <form method="post" action="{% url 'actor_import' %}" class="d-inline"
                       onsubmit="if (!confirm('{% blocktrans with name=actor.name|escapejs %}Ré-importer {{ name }} depuis Wikidata ? Les données existantes seront mises à jour.{% endblocktrans %}')) return false; this.querySelector('i').className = 'fas fa-sync-alt fa-spin'; this.querySelector('button').disabled = true;">
                   {% csrf_token %}
@@ -214,4 +253,28 @@
 
   </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* Barres de progression des imports de filmographie : interrogées toutes les 2 s tant qu'ils tournent */
+(function () {
+  document.querySelectorAll('.import-job[data-status-url]').forEach(function (job) {
+    const bar = job.querySelector('.progress-bar');
+    function poll() {
+      fetch(job.dataset.statusUrl).then(r => r.json()).then(function (s) {
+        bar.style.width = s.percent + '%';
+        bar.setAttribute('aria-valuenow', s.percent);
+        job.querySelector('.job-status').textContent = s.status_label;
+        job.querySelector('.job-count').textContent = s.done + ' / ' + s.total;
+        job.querySelector('.job-summary').textContent = s.summary;
+        if (s.active) { setTimeout(poll, 2000); return; }
+        bar.classList.remove('progress-bar-striped', 'progress-bar-animated', 'bg-warning');
+        bar.classList.add(s.status === 'done' ? 'bg-success' : 'bg-danger');
+      }).catch(function () { setTimeout(poll, 5000); });
+    }
+    poll();
+  });
+})();
+</script>
 {% endblock %}

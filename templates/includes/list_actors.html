@@ -1,0 +1,10 @@
+{% load i18n %}{% for a in items %}
+<a href="{% url 'actor_detail' a.wikidata_id %}"
+   class="list-group-item list-group-item-action py-2{% if active == a.wikidata_id %} active{% endif %}">
+  <span class="badge badge-pill {% if active == a.wikidata_id %}badge-light{% else %}badge-warning{% endif %} float-right mt-1"
+        title="{% blocktrans count counter=a.n_films %}{{ counter }} film en base{% plural %}{{ counter }} films en base{% endblocktrans %}">{{ a.n_films }}</span>
+  {{ a.name }}
+</a>
+{% empty %}
+<div class="list-group-item text-muted">{% trans "Aucun acteur en base." %}</div>
+{% endfor %}{% include "includes/list_more.html" %}

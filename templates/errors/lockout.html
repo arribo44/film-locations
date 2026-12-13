@@ -1,0 +1,17 @@
+{% extends "errors/base_error.html" %}
+{% load i18n %}
+{% block title %}{% trans "Trop de tentatives" %}{% endblock %}
+{% block code %}429{% endblock %}
+{% block take %}5{% endblock %}
+{% block shot %}{% trans "Pause forcée" %}{% endblock %}
+{% block heading %}{% trans "Cinq prises ratées : le réalisateur vous met en pause" %}{% endblock %}
+{% block message %}{% blocktrans trimmed %}
+  Trop de mots de passe incorrects pour ce compte. Par sécurité, la connexion est bloquée
+  pendant une heure. Profitez-en pour relire votre texte.
+{% endblocktrans %}{% endblock %}
+{% block actions %}
+  <a class="btn" href="{% url 'home' %}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    {% trans "Retour au site" %}
+  </a>
+{% endblock %}

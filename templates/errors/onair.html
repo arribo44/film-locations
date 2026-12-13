@@ -1,0 +1,19 @@
+{% load i18n %}
+{# Panneau lumineux rouge « Tournage en cours », au-dessus des portes de plateau #}
+<style>
+  .onair {
+    display: inline-block; margin: 0 auto 30px; padding: 14px 26px;
+    border: 4px solid #3a0d08; border-radius: 10px; background: #2a0b07;
+    font-family: "Courier New", Courier, monospace; font-weight: 700; letter-spacing: .14em;
+    font-size: clamp(18px, 4.6vw, 26px); text-transform: uppercase; color: #ff6b57;
+    box-shadow: 0 0 0 3px #111, 0 18px 30px rgba(0, 0, 0, .45);
+    animation: glow 2.2s ease-in-out infinite;
+  }
+  .onair small { display: block; font-size: 11px; letter-spacing: .2em; color: #ffb3a7; margin-top: 4px; }
+  @keyframes glow {
+    0%, 100% { text-shadow: 0 0 6px #ff3b22, 0 0 18px #ff3b22; background: #4a120a; }
+    45% { text-shadow: 0 0 2px #ff3b22; background: #2a0b07; }
+  }
+  @media (prefers-reduced-motion: reduce) { .onair { animation: none; text-shadow: 0 0 10px #ff3b22; } }
+</style>
+<div class="onair" aria-hidden="true">{{ sign }}<small>{{ subsign }}</small></div>

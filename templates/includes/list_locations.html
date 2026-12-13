@@ -1,0 +1,10 @@
+{% load i18n %}{% for loc in items %}
+<a href="{% url 'location_detail' loc.wikidata_id %}"
+   class="list-group-item list-group-item-action py-2{% if active == loc.wikidata_id %} active{% endif %}">
+  <span class="badge badge-pill {% if active == loc.wikidata_id %}badge-light{% else %}badge-success{% endif %} float-right mt-1"
+        title="{% blocktrans count counter=loc.n_films %}{{ counter }} film tourné ici{% plural %}{{ counter }} films tournés ici{% endblocktrans %}">{{ loc.n_films }}</span>
+  {{ loc.name }}{% if loc.country and loc.country != loc.name %} <small class="db-list-meta">{{ loc.country }}</small>{% endif %}
+</a>
+{% empty %}
+<div class="list-group-item text-muted">{% trans "Aucun lieu en base." %}</div>
+{% endfor %}{% include "includes/list_more.html" %}

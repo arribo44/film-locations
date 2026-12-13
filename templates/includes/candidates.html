@@ -1,0 +1,23 @@
+{% load i18n %}
+{# Plusieurs résultats pour une recherche par nom : on laisse choisir (kind = film | actor) #}
+<div class="card card-primary">
+  <div class="card-header">
+    <h3 class="card-title"><i class="fas fa-question-circle mr-2"></i>{% trans "Plusieurs résultats : lequel ?" %}</h3>
+  </div>
+  <div class="list-group list-group-flush">
+    {% for c in candidates|slice:":20" %}
+      {% if kind == 'film' %}
+      <a href="{% url 'film_detail' c.wikidata_id %}" class="list-group-item list-group-item-action py-2">
+        <i class="fas fa-film mr-2 text-muted"></i>{{ c.title }}{% if c.release_date %} <small class="text-muted">({{ c.release_date.year }})</small>{% endif %}
+      </a>
+      {% else %}
+      <a href="{% url 'actor_detail' c.wikidata_id %}" class="list-group-item list-group-item-action py-2">
+        <i class="fas fa-user mr-2 text-muted"></i>{{ c.name }}{% if c.birth_date %} <small class="text-muted">({% blocktrans with year=c.birth_date.year %}né·e en {{ year }}{% endblocktrans %})</small>{% endif %}
+      </a>
+      {% endif %}
+    {% endfor %}
+    {% if candidates|length > 20 %}
+    <div class="list-group-item text-muted text-sm">{% trans "D'autres résultats existent : précisez la recherche." %}</div>
+    {% endif %}
+  </div>
+</div>

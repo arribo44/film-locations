@@ -1,20 +1,51 @@
 {% extends "errors/base_error.html" %}
 {% load i18n %}
 {% block title %}{% trans "Incident sur le plateau" %}{% endblock %}
+
+{% block extra_style %}
+<style>
+  /* La pellicule reste coincée devant la lampe du projecteur et brûle depuis le centre */
+  @property --burn { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  .burn {
+    position: fixed; inset: 0; z-index: 10; pointer-events: none;
+    background: radial-gradient(circle at 50% 42%,
+      transparent 0, transparent var(--burn),
+      rgba(255, 240, 180, .95) calc(var(--burn) + 2px),
+      #ff9a3c calc(var(--burn) + 7px),
+      #8a2b06 calc(var(--burn) + 16px),
+      rgba(40, 14, 4, .9) calc(var(--burn) + 26px),
+      #efe6cf calc(var(--burn) + 60px));
+    animation: burn 2.4s cubic-bezier(.55, .05, .7, .3) .5s forwards, flicker .12s steps(2) infinite;
+  }
+  @keyframes burn {
+    0% { --burn: 0px; }
+    100% { --burn: 150vmax; opacity: 0; visibility: hidden; }
+  }
+  @keyframes flicker { 50% { filter: brightness(1.08); } }
+  .scene { animation: appear .6s ease-out 2.2s both; }
+  @keyframes appear { from { opacity: 0; transform: scale(.97); } }
+  @media (prefers-reduced-motion: reduce) {
+    .burn { display: none; }
+    .scene { animation: none; }
+  }
+</style>
+{% endblock %}
+
+{% block overlay %}<div class="burn" aria-hidden="true"></div>{% endblock %}
 {% block code %}500{% endblock %}
-{% block take %}2{% endblock %}
+{% block take %}37{% endblock %}
 {% block shot %}{% trans "Coupez !" %}{% endblock %}
-{% block heading %}{% trans "Coupez ! Incident sur le plateau" %}{% endblock %}
+{% block heading %}{% trans "Coupez ! La bobine a brûlé" %}{% endblock %}
 {% block message %}{% blocktrans trimmed %}
-  Un projecteur a sauté pendant la prise. L'équipe technique a été prévenue
-  et remet le décor en place : réessayez dans un instant.
+  La pellicule est restée coincée devant la lampe du projecteur. L'équipe technique a été prévenue
+  et recolle la bande : réessayez dans un instant.
 {% endblocktrans %}{% endblock %}
 {% block actions %}
   <a class="btn" href="">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
     {% trans "Nouvelle prise" %}
   </a>
-  <a class="btn ghost" href="{% url 'film_map' %}">
+  <a class="btn ghost" href="{% url 'home' %}">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
     {% trans "Retour au site" %}
   </a>

@@ -1,0 +1,10 @@
+{% load i18n %}{% for f in items %}
+<a href="{% url 'film_detail' f.wikidata_id %}"
+   class="list-group-item list-group-item-action py-2{% if active == f.wikidata_id %} active{% endif %}">
+  <span class="badge badge-pill {% if active == f.wikidata_id %}badge-light{% else %}badge-info{% endif %} float-right mt-1"
+        title="{% blocktrans count counter=f.n_locations %}{{ counter }} lieu de tournage{% plural %}{{ counter }} lieux de tournage{% endblocktrans %}">{{ f.n_locations }}</span>
+  {{ f.title }}{% if f.release_date %} <small class="db-list-meta">({{ f.release_date.year }})</small>{% endif %}
+</a>
+{% empty %}
+<div class="list-group-item text-muted">{% trans "Aucun film en base." %}</div>
+{% endfor %}{% include "includes/list_more.html" %}

@@ -1,0 +1,82 @@
+{% load i18n %}
+{# Recherche par nom sur Wikidata : un clic sur « Importer » remplit l'identifiant et envoie le formulaire. #}
+<div class="form-group" id="wd-search" data-url="{% url 'wikidata_search' %}" data-kind="{{ search_kind }}"
+     data-target="{{ form.wikidata_id.id_for_label }}">
+  <label for="wd-search-input"><i class="fas fa-search mr-1"></i>
+    {% if search_kind == 'film' %}{% trans "Chercher un film par son titre" %}{% else %}{% trans "Chercher un acteur par son nom" %}{% endif %}
+  </label>
+  <div class="input-group">
+    <input type="search" id="wd-search-input" class="form-control" autocomplete="off"
+           placeholder="{% if search_kind == 'film' %}{% trans 'Ex : Skyfall' %}{% else %}{% trans 'Ex : Daniel Craig' %}{% endif %}">
+    <div class="input-group-append">
+      <button type="button" class="btn btn-outline-secondary" id="wd-search-btn">
+        <i class="fas fa-search"></i> {% trans "Wikidata" %}
+      </button>
+    </div>
+  </div>
+  <div class="list-group mt-2" id="wd-search-results" aria-live="polite"></div>
+</div>
+<div class="text-center text-muted text-sm mb-3">— {% trans "ou" %} —</div>
+
+<script>
+(function () {
+  const box = document.getElementById('wd-search');
+  const input = document.getElementById('wd-search-input');
+  const results = document.getElementById('wd-search-results');
+  const labels = {
+    searching: "{% trans 'Recherche sur Wikidata…' as t %}{{ t|escapejs }}",
+    none: "{% trans 'Aucun résultat sur Wikidata.' as t %}{{ t|escapejs }}",
+    inDb: "{% trans 'déjà en base' as t %}{{ t|escapejs }}",
+    import: "{% trans 'Importer' as t %}{{ t|escapejs }}",
+    reimport: "{% trans 'Ré-importer' as t %}{{ t|escapejs }}",
+  };
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function show(message, className) {
+    results.replaceChildren(el('div', 'list-group-item text-sm ' + (className || 'text-muted'), message));
+  }
+
+  function search() {
+    const q = input.value.trim();
+    if (q.length < 2) { results.replaceChildren(); return; }
+    show(labels.searching);
+    fetch(box.dataset.url + '?kind=' + box.dataset.kind + '&q=' + encodeURIComponent(q))
+      .then(r => r.json())
+      .then(function (data) {
+        if (data.error) { show(data.error, 'text-danger'); return; }
+        if (!data.results.length) { show(labels.none); return; }
+        results.replaceChildren(...data.results.map(function (r) {
+          // Textes Wikidata posés avec textContent : jamais interprétés comme du HTML
+          const row = el('div', 'list-group-item py-2 d-flex align-items-center');
+          const text = el('div', 'flex-grow-1 mr-2');
+          text.append(el('strong', '', r.label), ' ', el('code', 'text-sm', r.wikidata_id));
+          if (r.in_db) text.append(' ', el('span', 'badge badge-success', labels.inDb));
+          if (r.description) { text.append(el('br')); text.append(el('small', 'text-muted', r.description)); }
+          const btn = el('button', 'btn btn-sm ' + (r.in_db ? 'btn-outline-info' : 'btn-primary'), r.in_db ? labels.reimport : labels.import);
+          btn.type = 'button';
+          btn.addEventListener('click', function () {
+            const field = document.getElementById(box.dataset.target);
+            field.value = r.wikidata_id;
+            btn.disabled = true;
+            btn.prepend(el('i', 'fas fa-sync-alt fa-spin mr-1'));
+            field.form.submit();
+          });
+          row.append(text, btn);
+          return row;
+        }));
+      })
+      .catch(function () { show('Wikidata ?', 'text-danger'); });
+  }
+
+  document.getElementById('wd-search-btn').addEventListener('click', search);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); search(); }
+  });
+})();
+</script>

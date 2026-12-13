@@ -1,0 +1,21 @@
+{% load i18n %}
+{# Liste « en base » : icon, title, items, total, url (filtre serveur), active, item_template, placeholder #}
+<div class="card card-secondary card-outline">
+  <div class="card-header">
+    <h3 class="card-title"><i class="fas fa-database mr-2"></i>{{ title }}</h3>
+    <div class="card-tools"><span class="badge badge-secondary">{{ total }}</span></div>
+  </div>
+  <div class="card-body p-2">
+    <input type="search" class="form-control form-control-sm" data-filter-list="{{ list_id }}"
+           placeholder="{{ placeholder }}" aria-label="{{ placeholder }}">
+  </div>
+  <div class="list-group list-group-flush db-list" id="{{ list_id }}"
+       data-total="{{ total }}" data-shown="{{ items|length }}" data-url="{{ url }}" data-active="{{ active|default:'' }}">
+    {% include item_template with items=items active=active more=0 %}
+    {% if total > items|length %}
+    <div class="list-group-item text-muted text-sm db-list-more">
+      {% blocktrans with shown=items|length %}{{ shown }} sur {{ total }} affichés : tapez dans le filtre pour chercher dans toute la liste.{% endblocktrans %}
+    </div>
+    {% endif %}
+  </div>
+</div>

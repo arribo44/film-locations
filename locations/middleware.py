@@ -1,5 +1,9 @@
+import random
+
 from django.conf import settings
 from django.shortcuts import render
+
+from .errors import QUOTES_503
 
 # Délai suggéré aux navigateurs et robots avant de revenir (en secondes)
 MAINTENANCE_RETRY_AFTER = 120
@@ -19,7 +23,7 @@ class MaintenanceModeMiddleware:
 
     def __call__(self, request):
         if getattr(settings, 'MAINTENANCE_MODE', False) and not self._exempt(request):
-            response = render(request, '503.html', status=503)
+            response = render(request, '503.html', {'quote': random.choice(QUOTES_503)}, status=503)
             response['Retry-After'] = str(MAINTENANCE_RETRY_AFTER)
             return response
         return self.get_response(request)

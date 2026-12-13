@@ -1,0 +1,19 @@
+{% extends "errors/base_error.html" %}
+{% load i18n %}
+{% block title %}{% trans "Accès réservé" %}{% endblock %}
+{% block visual %}{% trans "Tournage en cours" as sign %}{% trans "Accès réservé à l'équipe" as subsign %}{% include "errors/onair.html" %}{% endblock %}
+{% block heading %}{% trans "Plateau fermé : accès réservé à l'équipe" %}{% endblock %}
+{% block message %}{% blocktrans trimmed %}
+  Cette partie du site est réservée à l'équipe de production. Si vous en faites partie,
+  connectez-vous avec un compte qui en a les droits.
+{% endblocktrans %}{% endblock %}
+{% block actions %}
+  <a class="btn" href="{% url 'home' %}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    {% trans "Retour au site" %}
+  </a>
+  <a class="btn ghost" href="{% url 'login' %}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/></svg>
+    {% trans "Changer de compte" %}
+  </a>
+{% endblock %}
