@@ -241,6 +241,18 @@ class HomeTests(BaseTestCase):
         self.assertIsNone(response.context['map_html'])
 
 
+class MapOptionsTests(BaseTestCase):
+    def test_world_is_not_repeated(self):
+        js = maps.build_film_map(self.make_film()).get_root().render()
+        map_options = js[js.index('L.map('):js.index('L.tileLayer(')].replace('\n', '')
+        tile_options = js[js.index('L.tileLayer('):]
+        self.assertIn('"minZoom": 2', map_options)
+        self.assertIn('"maxBounds": [[-85,-180,],[85,180,],]', map_options)
+        self.assertIn('"maxBoundsViscosity": 1.0', map_options)
+        self.assertIn('"worldCopyJump": false', map_options)
+        self.assertIn('"noWrap": true', tile_options)
+
+
 class MapCacheTests(BaseTestCase):
     def test_map_is_cached_and_invalidated_on_change(self):
         film = self.make_film()
@@ -252,6 +264,14 @@ class MapCacheTests(BaseTestCase):
             response = self.client.get('/film/Q1/')
             self.assertEqual(build.call_count, 2)
         self.assertIn('Londres', html.unescape(response.context['map_html']))
+
+    def test_cache_depends_on_map_code(self):
+        self.make_film()
+        with mock.patch('locations.maps.build_film_map', wraps=maps.build_film_map) as build:
+            self.client.get('/film/Q1/')
+            with mock.patch('locations.maps.CODE_FINGERPRINT', 'nouveau-code'):
+                self.client.get('/film/Q1/')
+            self.assertEqual(build.call_count, 2)
 
     def test_cache_depends_on_language(self):
         self.make_film()
@@ -326,3 +346,23 @@ class ImportTests(BaseTestCase):
         running = ImportJob.objects.create(actor=actor, status=ImportJob.Status.RUNNING)
         job, created = start_filmography_job(actor)
         self.assertEqual((job.pk, created), (running.pk, False))
+
+
+class AppVersionTests(BaseTestCase):
+    def test_version_is_semver(self):
+        from film_locations import __version__
+        self.assertRegex(__version__, r'^\d+\.\d+\.\d+$')
+
+    def test_version_shown_on_every_kind_of_page(self):
+        from film_locations import __version__
+        label = f'v{__version__}'
+        release = f'/releases/tag/v{__version__}'
+        for response in (
+            self.client.get('/'),
+            self.client.get(reverse('login')),
+            self.client.get('/nulle-part/'),
+            server_error(RequestFactory().get('/')),
+        ):
+            content = response.content.decode()
+            self.assertIn(label, content)
+            self.assertIn(release, content)

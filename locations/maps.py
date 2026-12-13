@@ -5,6 +5,7 @@ Tout texte venu de Wikidata passe par _safe() avant d'entrer dans le HTML d'une 
 """
 import hashlib
 import time
+from pathlib import Path
 
 import folium
 from django.core.cache import cache
@@ -76,8 +77,21 @@ def _location_link(loc):
 
 # --- Briques communes -----------------------------------------------------------
 
+# Le monde n'apparaît qu'une fois : zoom minimum, tuiles non répétées et déplacement
+# bloqué aux bords (latitudes ±85°, limite de la projection Web Mercator).
+MIN_ZOOM = 2
+WORLD_BOUNDS = {'min_lat': -85, 'max_lat': 85, 'min_lon': -180, 'max_lon': 180}
+
+
 def _new_map(zoom=4):
-    fmap = folium.Map(location=[20, 0], zoom_start=zoom, tiles=MAP_TILES, attr=MAP_ATTRIBUTION)
+    fmap = folium.Map(
+        location=[20, 0], zoom_start=max(zoom, MIN_ZOOM), tiles=None,
+        min_zoom=MIN_ZOOM, max_bounds=True, **WORLD_BOUNDS,
+        world_copy_jump=False, max_bounds_viscosity=1.0,
+    )
+    # Folium ne transmet min_zoom qu'à la couche de tuiles : on le fixe aussi sur la carte
+    fmap.options['minZoom'] = MIN_ZOOM
+    folium.TileLayer(MAP_TILES, attr=MAP_ATTRIBUTION, min_zoom=MIN_ZOOM, no_wrap=True).add_to(fmap)
     # Regroupe les marqueurs proches ; ils se séparent en zoomant ou au clic sur le groupe
     cluster = MarkerCluster(options={'showCoverageOnHover': False, 'maxClusterRadius': 45}).add_to(fmap)
     return fmap, cluster
@@ -251,6 +265,9 @@ def build_world_map():
 # en base incrémente la version : les anciennes entrées ne sont plus jamais relues.
 
 VERSION_KEY = 'maps:version'
+# Empreinte du code qui dessine les cartes : modifier ce fichier ou mettre à jour folium
+# change la clé, donc aucune carte construite par l'ancien code n'est resservie.
+CODE_FINGERPRINT = hashlib.sha256(Path(__file__).read_bytes() + folium.__version__.encode()).hexdigest()[:12]
 
 
 def _fresh_version():
@@ -269,7 +286,7 @@ def _version():
 def cached_map_html(kind, key, builder):
     """HTML de la carte (iframe Folium), construit par builder() au premier appel."""
     digest = hashlib.sha256(str(key).encode()).hexdigest()[:32]
-    cache_key = f'maps:{_version()}:{kind}:{get_language()}:{digest}'
+    cache_key = f'maps:{CODE_FINGERPRINT}:{_version()}:{kind}:{get_language()}:{digest}'
     html = cache.get(cache_key)
     if html is None:
         fmap = builder()

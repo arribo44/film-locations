@@ -145,6 +145,11 @@
       line-height: 1.5;
     }
     .suggestion a { color: #fff; font-weight: 700; }
+    .app-version {
+      position: fixed; right: 12px; bottom: 8px; z-index: 20;
+      font-size: 11px; color: rgba(244, 241, 234, .45); text-decoration: none;
+    }
+    .app-version:hover { color: rgba(244, 241, 234, .85); }
     footer {
       text-align: center;
       font-size: 13px;
@@ -200,6 +205,7 @@
   </main>
 
   <footer>{% trans "Données issues de" %} Wikidata &middot; Film Shooting Locations</footer>
+  {% if app_version %}<a class="app-version" href="{{ app_release_url }}" target="_blank" rel="noopener">v{{ app_version }}</a>{% endif %}
   <div class="film-strip" aria-hidden="true"></div>
 </body>
 </html>

@@ -261,6 +261,18 @@ FILM_LOCATIONS/
 
 ---
 
+## 🏷️ Versions & releases
+
+The version number is shown at the bottom right of every page and links to its GitHub release. It is defined once, in `film_locations/__init__.py` (`__version__`), and matches the release tag (`v2.0.0`…). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+To publish a new version: update `__version__` and `CHANGELOG.md`, commit, then create the matching release:
+
+```bash
+gh release create v2.0.1 --title "v2.0.1" --notes-file <(sed -n '/## \[2.0.1\]/,/## \[/p' CHANGELOG.md | sed '$d')
+```
+
+---
+
 ## 📜 License & credits
 
 - Film and actor data: [Wikidata](https://www.wikidata.org) (CC0)

@@ -12,6 +12,7 @@ from django.shortcuts import render
 from django.template import loader
 from django.utils.translation import gettext_lazy as _
 
+from .context_processors import app_version
 from .models import ShootingLocation
 
 logger = logging.getLogger(__name__)
@@ -78,7 +79,8 @@ def permission_denied(request, exception):
 def server_error(request):
     # Comme la vue par défaut de Django : aucun processeur de contexte, aucune requête en base.
     try:
-        html = loader.get_template('500.html').render({'quote': random.choice(QUOTES_500)})
+        context = {'quote': random.choice(QUOTES_500), **app_version(request)}
+        html = loader.get_template('500.html').render(context)
     except Exception:
         logger.exception("La page 500 elle-même n'a pas pu être affichée")
         html = '<h1>Server Error (500)</h1>'

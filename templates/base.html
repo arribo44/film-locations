@@ -66,6 +66,10 @@
       min-width: 42px;
       font-weight: 600;
     }
+    .app-version {
+      font-size: 11px;
+      color: #6c757d;
+    }
   </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -238,8 +242,9 @@
   <footer class="main-footer">
     <strong>Film Shooting Locations</strong> &mdash;
     {% trans "Données issues de" %} <a href="https://www.wikidata.org" target="_blank">Wikidata</a>
-    <div class="float-right d-none d-sm-inline-block">
-      <b>{% trans "Cartes" %}</b> : <a href="https://python-visualization.github.io/folium/" target="_blank">Folium</a>
+    <div class="float-right text-right">
+      <span class="d-none d-sm-inline"><b>{% trans "Cartes" %}</b> : <a href="https://python-visualization.github.io/folium/" target="_blank">Folium</a></span>
+      <a href="{{ app_release_url }}" target="_blank" rel="noopener" class="app-version ml-sm-3" title="{% trans 'Notes de version' %}">v{{ app_version }}</a>
     </div>
   </footer>
 

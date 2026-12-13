@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 16:55+0100\n"
+"POT-Creation-Date: 2026-12-13 17:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,71 +18,71 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: locations/errors.py:20
+#: locations/errors.py:21
 msgid "Le repéreur s'est encore trompé de continent."
 msgstr "The location scout got the continent wrong again."
 
-#: locations/errors.py:21
+#: locations/errors.py:22
 msgid "Ce décor a été démonté hier soir."
 msgstr "This set was taken down last night."
 
-#: locations/errors.py:22
+#: locations/errors.py:23
 msgid "Scène coupée au montage final."
 msgstr "Scene cut in the final edit."
 
-#: locations/errors.py:23
+#: locations/errors.py:24
 msgid "Le GPS de l'équipe indiquait « tout droit » depuis trois jours."
 msgstr "The crew's GPS has been saying “straight ahead” for three days."
 
-#: locations/errors.py:24
+#: locations/errors.py:25
 msgid "Le producteur a refusé le budget pour ce lieu."
 msgstr "The producer turned down the budget for this location."
 
-#: locations/errors.py:25
+#: locations/errors.py:26
 msgid "L'assistant a rangé la page du scénario dans le mauvais carton."
 msgstr "The assistant filed this page of the script in the wrong box."
 
-#: locations/errors.py:29
+#: locations/errors.py:30
 msgid "Prise 37… l'acteur a encore oublié son texte."
 msgstr "Take 37… the actor forgot his lines again."
 
-#: locations/errors.py:30
+#: locations/errors.py:31
 msgid "Le perchman est entré dans le champ. Encore."
 msgstr "The boom operator walked into the shot. Again."
 
-#: locations/errors.py:31
+#: locations/errors.py:32
 msgid "Fou rire général sur le plateau : on la refait."
 msgstr "The whole set burst out laughing: let's go again."
 
-#: locations/errors.py:32
+#: locations/errors.py:33
 msgid "Le chien devait s'asseoir. Il est parti avec le clap."
 msgstr "The dog was supposed to sit. It ran off with the clapperboard."
 
-#: locations/errors.py:33
+#: locations/errors.py:34
 msgid "Quelqu'un a branché la machine à café sur le groupe électrogène."
 msgstr "Someone plugged the coffee machine into the generator."
 
-#: locations/errors.py:37
+#: locations/errors.py:38
 msgid "Le chef opérateur cherche encore la bonne lumière."
 msgstr "The director of photography is still looking for the right light."
 
-#: locations/errors.py:38
+#: locations/errors.py:39
 msgid "Les décorateurs finissent de repeindre le saloon."
 msgstr "The set painters are finishing the saloon."
 
-#: locations/errors.py:39
+#: locations/errors.py:40
 msgid "Pause cantine : l'équipe revient après le dessert."
 msgstr "Lunch break: the crew will be back after dessert."
 
-#: locations/errors.py:43
+#: locations/errors.py:44
 msgid "Tournage à huis clos : seule l'équipe passe le cordon."
 msgstr "Closed set: only the crew gets past the rope."
 
-#: locations/errors.py:44
+#: locations/errors.py:45
 msgid "Le vigile ne vous trouve pas sur la feuille de service."
 msgstr "The guard can't find you on the call sheet."
 
-#: locations/errors.py:45
+#: locations/errors.py:46
 msgid "Badge « équipe technique » obligatoire au-delà de cette porte."
 msgstr "“Crew” badge required beyond this door."
 
@@ -449,7 +449,7 @@ msgid ""
 msgstr "This part of the site is for the production crew. If you are one of them, log in with an account that has the rights."
 
 #: templates/403.html:13 templates/500.html:50 templates/errors/lockout.html:15
-#: templates/locations/login.html:89
+#: templates/locations/login.html:94
 msgid "Retour au site"
 msgstr "Back to the site"
 
@@ -487,12 +487,12 @@ msgstr[1] "Next location to scout: <a href=\"%(loc_url)s\">%(name)s</a>, where %
 msgid "Carte du monde"
 msgstr "World map"
 
-#: templates/404.html:89 templates/base.html:161
+#: templates/404.html:89 templates/base.html:165
 #: templates/locations/film_map.html:4 templates/locations/film_map.html:5
 msgid "Carte d'un film"
 msgstr "Film map"
 
-#: templates/404.html:93 templates/base.html:175
+#: templates/404.html:93 templates/base.html:179
 #: templates/locations/location_films.html:4
 #: templates/locations/location_films.html:5
 msgid "Films par lieu"
@@ -549,65 +549,69 @@ msgstr "Roll camera… action!"
 msgid "Cette page se recharge automatiquement toutes les deux minutes."
 msgstr "This page reloads automatically every two minutes."
 
-#: templates/base.html:84 templates/base.html:154 templates/base.html:206
+#: templates/base.html:88 templates/base.html:158 templates/base.html:210
 #: templates/locations/home.html:4
 msgid "Accueil"
 msgstr "Home"
 
-#: templates/base.html:121
+#: templates/base.html:125
 msgid "Import film"
 msgstr "Import film"
 
-#: templates/base.html:128 templates/locations/actor_import.html:4
+#: templates/base.html:132 templates/locations/actor_import.html:4
 msgid "Import acteur"
 msgstr "Import actor"
 
-#: templates/base.html:135
+#: templates/base.html:139
 msgid "Admin Django"
 msgstr "Django admin"
 
-#: templates/base.html:144
+#: templates/base.html:148
 msgid "Déconnexion"
 msgstr "Log out"
 
-#: templates/base.html:168 templates/locations/actor_map.html:4
+#: templates/base.html:172 templates/locations/actor_map.html:4
 #: templates/locations/actor_map.html:5
 msgid "Carte d'un acteur"
 msgstr "Actor map"
 
-#: templates/base.html:183
+#: templates/base.html:187
 msgid "Administration"
 msgstr "Administration"
 
-#: templates/base.html:224
+#: templates/base.html:228
 msgid "Fermer"
 msgstr "Close"
 
-#: templates/base.html:240 templates/errors/base_error.html:202
+#: templates/base.html:244 templates/errors/base_error.html:207
 msgid "Données issues de"
 msgstr "Data from"
 
-#: templates/base.html:242
+#: templates/base.html:246
 msgid "Cartes"
 msgstr "Maps"
 
-#: templates/errors/base_error.html:183
+#: templates/base.html:247
+msgid "Notes de version"
+msgstr "Release notes"
+
+#: templates/errors/base_error.html:188
 msgid "Production"
 msgstr "Production"
 
-#: templates/errors/base_error.html:184
+#: templates/errors/base_error.html:189
 msgid "Scène"
 msgstr "Scene"
 
-#: templates/errors/base_error.html:185
+#: templates/errors/base_error.html:190
 msgid "Prise"
 msgstr "Take"
 
-#: templates/errors/base_error.html:186
+#: templates/errors/base_error.html:191
 msgid "Plan"
 msgstr "Shot"
 
-#: templates/errors/base_error.html:193
+#: templates/errors/base_error.html:198
 #, python-format
 msgid "« %(quote)s »"
 msgstr "“%(quote)s”"
@@ -1267,22 +1271,22 @@ msgstr "Enter a city, country or place name to see every film shot there."
 msgid "Connexion"
 msgstr "Log in"
 
-#: templates/locations/login.html:51
+#: templates/locations/login.html:56
 msgid "Connexion au back office"
 msgstr "Back office login"
 
-#: templates/locations/login.html:56
+#: templates/locations/login.html:61
 msgid "Identifiant ou mot de passe incorrect."
 msgstr "Incorrect username or password."
 
-#: templates/locations/login.html:63
+#: templates/locations/login.html:68
 msgid "Identifiant"
 msgstr "Username"
 
-#: templates/locations/login.html:71
+#: templates/locations/login.html:76
 msgid "Mot de passe"
 msgstr "Password"
 
-#: templates/locations/login.html:82
+#: templates/locations/login.html:87
 msgid "Se connecter"
 msgstr "Log in"
